@@ -1,48 +1,63 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hospital Sentinela | Acesso</title>
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/hospital-premium.css">
-  <link rel="stylesheet" href="css/redesign.css?v=3">
+<title>Hospital Sentinela | Acesso ao sistema</title>
+<link rel="stylesheet" href="/css/index.css">
+
+<link rel="stylesheet" href="/css/hospital-premium.css">
 </head>
 <body>
-<div class="container hs-login-shell">
-  <div class="hs-brand-mark">✚</div>
-  <p class="hs-eyebrow">HOSPITAL SENTINELA · SISTEMA INTEGRADO</p>
-  <h2>Bem-vindo ao Hospital Sentinela</h2>
-  <p class="hs-login-subtitle">Acesse o ambiente seguro da sua equipe.</p>
-  <input id="usuario" placeholder="Usuário">
-  <input id="senha" type="password" placeholder="Senha">
-  <button onclick="login()">Acessar sistema</button>
-  <p class="hs-login-foot">Ambiente restrito a profissionais autorizados.</p>
-</div>
+<main class="container">
+  <h2>Hospital Sentinela</h2>
+  <p style="text-align:center;color:#647789;margin-top:-16px;margin-bottom:24px">Acesso ao sistema hospitalar</p>
+  <label for="usuario">Usuário</label><input id="usuario" autocomplete="username" placeholder="Digite seu usuário">
+  <label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" placeholder="Digite sua senha">
+  <button type="button" onclick="login()">Entrar no sistema</button>
+  <div id="mensagem-erro"></div>
+</main>
 
 <script>
+document.addEventListener("keydown", event => { if (event.key === "Enter") login(); });
 function login() {
+  const usuarioInput = document.getElementById("usuario").value.trim();
+  const senhaInput = document.getElementById("senha").value.trim();
+  const msgErro = document.getElementById("mensagem-erro");
+
+  if (!usuarioInput || !senhaInput) {
+    msgErro.textContent = "Preencha usuário e senha.";
+    msgErro.style.display = "block";
+    return;
+  }
+
   fetch("/login", {
     method: "POST",
-    headers: {"Content-Type": "application/json"},
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      usuario: document.getElementById("usuario").value.trim(),
-      senha: document.getElementById("senha").value
+      usuario: usuarioInput,
+      senha: senhaInput
     })
   })
-  .then(async r => {
-    const data = await r.json();
-    if (!r.ok) throw new Error(data.erro || "Não foi possível entrar.");
-    localStorage.setItem("hospital_token", data.token);
-    localStorage.setItem("hospital_user", JSON.stringify({usuario:data.usuario,nome:data.nome,tipo:data.tipo}));
-    const destinos = { admin: "admin.html", almoxarifado: "almoxarifado.html", medicacoes: "medicacoes.html", tv: "tv.html", triagem: "triagem.html", medico: "medico.html", atendimento: "atendimento.html" };
-    if (destinos[data.tipo]) location.href = destinos[data.tipo];
-    else throw new Error("Setor sem página configurada.");
+  .then(async response => {
+    if (!response.ok) {
+      const err = await response.json();
+      throw new Error(err.erro || "Usuário ou senha incorretos.");
+    }
+    return response.json();
   })
-  .catch(err => { let aviso = document.getElementById("loginErro"); if (!aviso) { aviso = document.createElement("p"); aviso.id = "loginErro"; aviso.className = "erro"; document.querySelector(".container").append(aviso); } aviso.textContent = err.message; });
+  .then(data => {
+    // Redireciona de acordo com o tipo do usuário retornado
+    if (data.tipo === "triagem") location.href = "triagem.html";
+    else if (data.tipo === "medico") location.href = "medico.html";
+    else if (data.tipo === "atendimento") location.href = "atendimento.html";
+    else location.href = "atendimento.html";
+  })
+  .catch(err => {
+    msgErro.textContent = err.message;
+    msgErro.style.display = "block";
+  });
 }
-document.addEventListener("keydown", e => { if (e.key === "Enter") login(); });
 </script>
-<script src="js/hospital-navigation.js"></script>
 </body>
 </html>

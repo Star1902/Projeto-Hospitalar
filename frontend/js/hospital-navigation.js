@@ -16,7 +16,7 @@
   }
   const backTargets = {
     'atendimento.html':'index.html', 'triagem.html':'index.html',
-    'medico.html':'index.html', 'medicacoes.html':'medico.html', 'alta.html':'medico.html', 'almoxarifado.html':'index.html', 'admin.html':'index.html', 'admin2.html':'index.html'
+    'medico.html':'index.html', 'medicacoes.html':'medico.html', 'alta.html':'medico.html'
   };
   const labels = {
     'atendimento.html':'Recepção e cadastro', 'triagem.html':'Triagem de enfermagem',
@@ -32,10 +32,5 @@
   const back = document.createElement('a'); back.className = 'hospital-back';
   back.href = backTargets[file] || 'index.html'; back.setAttribute('aria-label','Voltar ao painel anterior');
   back.textContent = '← Voltar';
-  const logout = document.createElement('button');
-  logout.className = 'hospital-logout';
-  logout.type = 'button';
-  logout.textContent = 'Sair';
-  logout.addEventListener('click', () => window.hospitalLogout ? window.hospitalLogout() : location.replace('index.html'));
-  bar.append(brand, back, logout); document.body.prepend(bar);
+  bar.append(brand, back); document.body.prepend(bar);
 })();
