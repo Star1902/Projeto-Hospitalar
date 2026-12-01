@@ -16,7 +16,7 @@
   }
   const backTargets = {
     'atendimento.html':'index.html', 'triagem.html':'index.html',
-    'medico.html':'index.html', 'medicacoes.html':'medico.html', 'alta.html':'medico.html', 'almoxarifado.html':'index.html', 'admin.html':'index.html', 'admin2.html':'index.html'
+    'medico.html':'index.html', 'medicacoes.html':'medico.html', 'alta.html':'medico.html'
   };
   const labels = {
     'atendimento.html':'Recepção e cadastro', 'triagem.html':'Triagem de enfermagem',

@@ -8,13 +8,13 @@ const PORT = process.env.PORT || 3000;
 const FRONTEND_DIR = path.join(__dirname, "../frontend");
 
 // No Render, configure DATA_DIR=/var/data para usar o disco persistente.
-const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "data");
+const DATA_DIR = process.env.DATA_DIR || __dirname;
 const DB_FILE = path.join(DATA_DIR, "db.json");
 const SEED_DB_FILE = path.join(__dirname, "db.json");
 
 app.use(cors());
 app.use(express.json({ limit: "1mb" }));
-app.use(express.static(FRONTEND_DIR, { extensions: ["html"] }));
+app.use(express.static(FRONTEND_DIR));
 
 function emptyDB() {
   return {
@@ -64,11 +64,9 @@ function nextId(items) {
 // LOGIN
 app.post("/login", (req, res) => {
   const db = readDB();
-  const usuario = String(req.body.usuario || "").trim();
-  const senha = String(req.body.senha || "");
-  const user = db.usuarios.find(u => u.usuario === usuario && u.senha === senha);
-  if (!user) return res.status(401).json({ erro: "Usuário ou senha inválidos." });
-  res.json({ usuario: user.usuario, nome: user.nome || user.usuario, tipo: user.tipo });
+  const user = db.usuarios.find(u => u.usuario === req.body.usuario && u.senha === req.body.senha);
+  if (!user) return res.status(401).json({ erro: "Login inválido" });
+  res.json(user);
 });
 
 // USUÁRIOS (cadastro e administração)
@@ -165,7 +163,7 @@ app.get("/medicacoes", (req, res) => res.json(readDB().consultas));
 // ALMOXARIFADO / ESTOQUE
 app.get("/estoque", (req, res) => {
   const db = readDB();
-  res.json([...db.estoque].sort((a, b) => String(a.nome).localeCompare(String(b.nome), "pt-BR")));
+  res.json(db.estoque.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")));
 });
 
 app.get("/estoque/historico", (req, res) => {
@@ -204,8 +202,8 @@ app.post("/estoque", (req, res) => {
 app.patch("/estoque/:id", (req, res) => {
   const id = Number(req.params.id);
   const quantidade = Number(req.body.quantidade);
-  if (!Number.isSafeInteger(id) || !Number.isInteger(quantidade) || quantidade === 0)
-    return res.status(400).json({ erro: "Informe um item válido e uma quantidade inteira diferente de zero." });
+  if (!Number.isInteger(quantidade) || quantidade === 0)
+    return res.status(400).json({ erro: "Informe uma quantidade inteira diferente de zero." });
 
   const db = readDB();
   const medicamento = db.estoque.find(m => Number(m.id) === id);
@@ -236,11 +234,7 @@ app.delete("/estoque/:id", (req, res) => {
 // SPA / página inicial
 app.get("/", (req, res) => res.sendFile(path.join(FRONTEND_DIR, "index.html")));
 
-app.get("/health", (req, res) => res.json({ status: "ok", service: "Hospital Sentinela" }));
-
-app.use((req, res) => {
-  res.status(404).json({ erro: "Rota não encontrada." });
-});
+app.get("/health", (req, res) => res.json({ status: "ok" }));
 
 app.use((err, req, res, next) => {
   console.error(err);
