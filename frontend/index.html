@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <html>
 <head>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="css/chat.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Sentinela | Acesso</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/hospital-premium.css">
 </head>
 <body>
 <div class="container">
@@ -10,7 +13,6 @@
   <input id="usuario" placeholder="Usuário">
   <input id="senha" type="password" placeholder="Senha">
   <button onclick="login()">Entrar</button>
-  <a class="chat-entry" href="chat.html">✉ Comunicação interna</a>
 </div>
 
 <script>
@@ -19,17 +21,21 @@ function login() {
     method: "POST",
     headers: {"Content-Type": "application/json"},
     body: JSON.stringify({
-      usuario: usuario.value,
-      senha: senha.value
+      usuario: document.getElementById("usuario").value.trim(),
+      senha: document.getElementById("senha").value
     })
   })
-  .then(r => r.json())
-  .then(data => {
-    if(data.tipo === "triagem") location.href = "triagem.html";
-    if(data.tipo === "medico") location.href = "medico.html";
-    if(data.tipo === "atendimento") location.href = "atendimento.html";
-  });
+  .then(async r => {
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.erro || "Não foi possível entrar.");
+    localStorage.setItem("hospital_user", JSON.stringify(data));
+    const destinos = { triagem: "triagem.html", medico: "medico.html", atendimento: "atendimento.html", almoxarifado: "almoxarifado.html", admin: "admin.html" };
+    if (destinos[data.tipo]) location.href = destinos[data.tipo];
+    else throw new Error("Setor sem página configurada.");
+  })
+  .catch(err => { let aviso = document.getElementById("loginErro"); if (!aviso) { aviso = document.createElement("p"); aviso.id = "loginErro"; aviso.className = "erro"; document.querySelector(".container").append(aviso); } aviso.textContent = err.message; });
 }
 </script>
+<script src="js/hospital-navigation.js"></script>
 </body>
 </html>

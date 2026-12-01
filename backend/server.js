@@ -8,18 +8,18 @@ const PORT = process.env.PORT || 3000;
 const FRONTEND_DIR = path.join(__dirname, "../frontend");
 
 // No Render, configure DATA_DIR=/var/data para usar o disco persistente.
-const DATA_DIR = process.env.DATA_DIR || __dirname;
+const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "data");
 const DB_FILE = path.join(DATA_DIR, "db.json");
 const SEED_DB_FILE = path.join(__dirname, "db.json");
 
 app.use(cors());
 app.use(express.json({ limit: "1mb" }));
-app.use(express.static(FRONTEND_DIR));
+app.use(express.static(FRONTEND_DIR, { extensions: ["html"] }));
 
 function emptyDB() {
   return {
     usuarios: [], pacientes: [], triagens: [], consultas: [],
-    tv_chamada: null, tv_historico: [], estoque: [], estoque_historico: [], chat_mensagens: []
+    tv_chamada: null, tv_historico: [], estoque: [], estoque_historico: []
   };
 }
 
@@ -64,9 +64,11 @@ function nextId(items) {
 // LOGIN
 app.post("/login", (req, res) => {
   const db = readDB();
-  const user = db.usuarios.find(u => u.usuario === req.body.usuario && u.senha === req.body.senha);
-  if (!user) return res.status(401).json({ erro: "Login inválido" });
-  res.json(user);
+  const usuario = String(req.body.usuario || "").trim();
+  const senha = String(req.body.senha || "");
+  const user = db.usuarios.find(u => u.usuario === usuario && u.senha === senha);
+  if (!user) return res.status(401).json({ erro: "Usuário ou senha inválidos." });
+  res.json({ usuario: user.usuario, nome: user.nome || user.usuario, tipo: user.tipo });
 });
 
 // USUÁRIOS (cadastro e administração)
@@ -95,33 +97,6 @@ app.delete("/usuarios/:login", (req, res) => {
   if (index < 0) return res.status(404).json({ erro: "Usuário não encontrado." });
   db.usuarios.splice(index, 1); writeDB(db);
   res.json({ mensagem: "Usuário removido." });
-});
-
-// CHAT INTERNO — mensagens persistidas no mesmo banco do sistema
-app.get("/chat/mensagens", (req, res) => {
-  const db = readDB();
-  const desde = Number(req.query.desde || 0);
-  const mensagens = db.chat_mensagens
-    .filter(m => !desde || Number(m.id) > desde)
-    .slice(-200);
-  res.json(mensagens);
-});
-
-app.post("/chat/mensagens", (req, res) => {
-  const nome = String(req.body.nome || "").trim().slice(0, 60);
-  const setor = String(req.body.setor || "").trim().slice(0, 40);
-  const texto = String(req.body.texto || "").trim().slice(0, 2000);
-  if (!nome || !setor || !texto)
-    return res.status(400).json({ erro: "Informe nome, setor e mensagem." });
-  const db = readDB();
-  const mensagem = {
-    id: Date.now(), nome, setor, texto,
-    hora: new Date().toISOString()
-  };
-  db.chat_mensagens.push(mensagem);
-  db.chat_mensagens = db.chat_mensagens.slice(-1000);
-  writeDB(db);
-  res.status(201).json(mensagem);
 });
 
 // ATENDIMENTO
@@ -190,7 +165,7 @@ app.get("/medicacoes", (req, res) => res.json(readDB().consultas));
 // ALMOXARIFADO / ESTOQUE
 app.get("/estoque", (req, res) => {
   const db = readDB();
-  res.json(db.estoque.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")));
+  res.json([...db.estoque].sort((a, b) => String(a.nome).localeCompare(String(b.nome), "pt-BR")));
 });
 
 app.get("/estoque/historico", (req, res) => {
@@ -229,8 +204,8 @@ app.post("/estoque", (req, res) => {
 app.patch("/estoque/:id", (req, res) => {
   const id = Number(req.params.id);
   const quantidade = Number(req.body.quantidade);
-  if (!Number.isInteger(quantidade) || quantidade === 0)
-    return res.status(400).json({ erro: "Informe uma quantidade inteira diferente de zero." });
+  if (!Number.isSafeInteger(id) || !Number.isInteger(quantidade) || quantidade === 0)
+    return res.status(400).json({ erro: "Informe um item válido e uma quantidade inteira diferente de zero." });
 
   const db = readDB();
   const medicamento = db.estoque.find(m => Number(m.id) === id);
@@ -261,7 +236,11 @@ app.delete("/estoque/:id", (req, res) => {
 // SPA / página inicial
 app.get("/", (req, res) => res.sendFile(path.join(FRONTEND_DIR, "index.html")));
 
-app.get("/health", (req, res) => res.json({ status: "ok" }));
+app.get("/health", (req, res) => res.json({ status: "ok", service: "Hospital Sentinela" }));
+
+app.use((req, res) => {
+  res.status(404).json({ erro: "Rota não encontrada." });
+});
 
 app.use((err, req, res, next) => {
   console.error(err);
