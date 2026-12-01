@@ -6,14 +6,18 @@
 <title>Hospital Sentinela | Acesso</title>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/hospital-premium.css">
-  <link rel="stylesheet" href="css/redesign.css?v=2">
+  <link rel="stylesheet" href="css/redesign.css?v=3">
 </head>
 <body>
-<div class="container">
-  <h2>🏥 Sistema Hospitalar</h2>
+<div class="container hs-login-shell">
+  <div class="hs-brand-mark">✚</div>
+  <p class="hs-eyebrow">HOSPITAL SENTINELA · SISTEMA INTEGRADO</p>
+  <h2>Bem-vindo ao Hospital Sentinela</h2>
+  <p class="hs-login-subtitle">Acesse o ambiente seguro da sua equipe.</p>
   <input id="usuario" placeholder="Usuário">
   <input id="senha" type="password" placeholder="Senha">
-  <button onclick="login()">Entrar</button>
+  <button onclick="login()">Acessar sistema</button>
+  <p class="hs-login-foot">Ambiente restrito a profissionais autorizados.</p>
 </div>
 
 <script>
@@ -29,13 +33,15 @@ function login() {
   .then(async r => {
     const data = await r.json();
     if (!r.ok) throw new Error(data.erro || "Não foi possível entrar.");
-    localStorage.setItem("hospital_user", JSON.stringify(data));
-    const destinos = { triagem: "triagem.html", medico: "medico.html", atendimento: "atendimento.html", almoxarifado: "almoxarifado.html", admin: "admin.html" };
+    localStorage.setItem("hospital_token", data.token);
+    localStorage.setItem("hospital_user", JSON.stringify({usuario:data.usuario,nome:data.nome,tipo:data.tipo}));
+    const destinos = { admin: "admin.html", almoxarifado: "almoxarifado.html", medicacoes: "medicacoes.html", tv: "tv.html", triagem: "triagem.html", medico: "medico.html", atendimento: "atendimento.html" };
     if (destinos[data.tipo]) location.href = destinos[data.tipo];
     else throw new Error("Setor sem página configurada.");
   })
   .catch(err => { let aviso = document.getElementById("loginErro"); if (!aviso) { aviso = document.createElement("p"); aviso.id = "loginErro"; aviso.className = "erro"; document.querySelector(".container").append(aviso); } aviso.textContent = err.message; });
 }
+document.addEventListener("keydown", e => { if (e.key === "Enter") login(); });
 </script>
 <script src="js/hospital-navigation.js"></script>
 </body>

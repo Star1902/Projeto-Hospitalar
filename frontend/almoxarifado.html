@@ -701,7 +701,7 @@
   <link rel="stylesheet" href="css/redesign.css?v=2">
 </head>
 
-<body>
+<body>\n<script src=js/hospital-auth.js></script>
 
   <!-- ── NAVBAR ── -->
   <header class="navbar">
@@ -1091,6 +1091,7 @@
           <button class="btn-sm btn-success" onclick="abrirModalEditar(${m.id}, '${m.nome.replace(/'/g, "\\'")}', ${m.quantidade})">
             ✏️ Editar
           </button>
+          <button class="btn-sm btn-secondary" onclick="editarDadosProduto(${m.id})" title="Editar dados do material">Dados</button>
           <button class="btn-sm btn-danger-sm" onclick="removerMedicamento(${m.id}, '${m.nome.replace(/'/g, "\\'")}')">
             🗑️
           </button>
@@ -1170,6 +1171,22 @@
         .catch(err => showToast("❌ " + err.message, "error"));
     }
 
+    async function editarDadosProduto(id) {
+      const item = estoqueGlobal.find(x => Number(x.id) === Number(id));
+      if (!item) return;
+      const nome = prompt("Nome do material/medicamento:", item.nome);
+      if (nome === null) return;
+      const categoria = prompt("Categoria:", item.categoria || "Geral");
+      if (categoria === null) return;
+      const unidade = prompt("Unidade:", item.unidade || "unidades");
+      if (unidade === null) return;
+      try {
+        const r = await fetch(`/estoque/${id}`, {method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({nome,categoria,unidade})});
+        const d = await r.json(); if(!r.ok) throw new Error(d.erro || "Falha ao editar.");
+        showToast("Dados do item atualizados.", "success"); carregarEstoque();
+      } catch(e) { showToast(e.message, "error"); }
+    }
+
     // ─────────────────────────────────────
     //  MODAL EDITAR QUANTIDADE
     // ─────────────────────────────────────
@@ -1240,14 +1257,14 @@
         return;
       }
       div.innerHTML = historicoEntradas.slice(0, 15).map(h => {
-        const entrada = h.tipo !== "saida";
+        const entrada = h.tipo !== "saida" && h.tipo !== "exclusao";
         const dataHora = h.createdAt ? new Date(h.createdAt).toLocaleString("pt-BR") : "";
         return `
           <div class="hist-item">
             <div class="hist-icon ${entrada ? "entrada" : "remocao"}">${entrada ? "📥" : "📤"}</div>
             <div class="hist-info">
               <div class="hist-med">${h.nome}</div>
-              <div class="hist-sub">🕐 ${dataHora} • 👤 ${h.responsavel || "Almoxarifado"} • ${h.tipo === "reposicao" ? "Reposição" : entrada ? "Novo cadastro" : "Saída"}</div>
+              <div class="hist-sub">🕐 ${dataHora} • 👤 ${h.responsavel || "Almoxarifado"} • ${h.tipo === "reposicao" ? "Reposição" : h.tipo === "exclusao" ? "Exclusão de cadastro" : entrada ? "Novo cadastro" : "Saída"}</div>
             </div>
             <div class="${entrada ? "hist-qty-pos" : "hist-qty-neg"}">${entrada ? "+" : "-"}${h.quantidade} ${h.unidade || ""}</div>
           </div>`;
@@ -1268,6 +1285,7 @@
     setInterval(() => { carregarEstoque(); carregarHistoricoEntradas(); }, 30000);
   </script>
 
+<script src="js/hospital-navigation.js"></script>
 </body>
 
 </html>

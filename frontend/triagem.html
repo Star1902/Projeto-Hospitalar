@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta charset="UTF-8">
 <title>Triagem</title>
 <link rel="stylesheet" href="style.css">
@@ -66,6 +67,7 @@
 </head>
 
 <body>
+<script src=js/hospital-auth.js></script>
 <div class="container">
 
   <!-- Cabeçalho com botão da TV -->
@@ -88,7 +90,16 @@
 
   <hr>
 
-  <h3>Formulário de Triagem</h3>
+  <section class="hs-triage-board">
+  <div class="hs-section-heading"><div><span class="hs-eyebrow">ACOMPANHAMENTO CLÍNICO</span><h2>Fluxo de pacientes</h2></div><button type="button" class="btn-voltar" onclick="carregarTriagens()">↻ Atualizar</button></div>
+  <div class="hs-triage-columns">
+    <div class="hs-triage-column"><h3>⏳ Aguardando atendimento <span id="count-aguardando">0</span></h3><div id="triagem-aguardando"></div></div>
+    <div class="hs-triage-column"><h3>🩺 Em atendimento <span id="count-em">0</span></h3><div id="triagem-em"></div></div>
+    <div class="hs-triage-column"><h3>✓ Atendidos <span id="count-atendidos">0</span></h3><div id="triagem-atendidos"></div></div>
+  </div>
+  <div class="hs-trash"><div class="hs-section-heading"><h3>🗑️ Lixeira de registros</h3><span id="count-lixeira">0 registros</span></div><div id="triagem-lixeira"></div></div>
+</section>
+<h3>Formulário de Triagem</h3>
   <input id="nome" placeholder="Nome do paciente">
 
   <select id="sintoma">
@@ -119,6 +130,50 @@
 </div>
 
 <script>
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+async function atualizarStatusTriagem(id, status) {
+  const r = await fetch(`/triagens/${id}/status`, {method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status})});
+  const d = await r.json(); if(!r.ok) throw new Error(d.erro || "Não foi possível atualizar.");
+  carregarTriagens();
+}
+async function excluirTriagem(id) {
+  if(!confirm("Mover este paciente atendido para a lixeira?")) return;
+  const r=await fetch(`/triagens/${id}`,{method:"DELETE"}); const d=await r.json();
+  if(!r.ok) return alert(d.erro || "Não foi possível excluir.");
+  carregarTriagens();
+}
+async function restaurarTriagem(id) {
+  const r=await fetch(`/triagens/${id}/restaurar`,{method:"POST"}); const d=await r.json();
+  if(!r.ok) return alert(d.erro || "Não foi possível restaurar.");
+  carregarTriagens();
+}
+async function carregarTriagens() {
+  try {
+    const [a,b]=await Promise.all([fetch("/triagens"),fetch("/triagens/lixeira")]);
+    if(!a.ok || !b.ok) throw new Error("Falha ao consultar registros.");
+    const items=await a.json(), trash=await b.json();
+    const groups=[
+      ["aguardando_medico","triagem-aguardando","count-aguardando"],
+      ["em_atendimento","triagem-em","count-em"],
+      ["atendido","triagem-atendidos","count-atendidos"]
+    ];
+    groups.forEach(([status,target,count])=>{
+      const rows=items.filter(x=>(x.status||"aguardando_medico")===status);
+      document.getElementById(count).textContent=rows.length;
+      const host=document.getElementById(target);
+      host.innerHTML=rows.length ? rows.map(t=>`<article class="hs-patient-row">
+        <div><strong>${escapeHTML(t.nome)}</strong><small>${escapeHTML(t.sintoma||"Sintoma não informado")} · ${escapeHTML(t.temperatura||"—")}°C</small>
+        <span class="hs-risk hs-risk-${escapeHTML(t.risco||"verde")}">${escapeHTML((t.risco||"verde").toUpperCase())}</span></div>
+        ${status==="atendido" ? `<button class="btn-danger" onclick="excluirTriagem(${Number(t.id)})">🗑️ Excluir</button>` : `<span class="hs-status">${status==="em_atendimento"?"Em atendimento":"Aguardando médico"}</span>`}
+      </article>`).join("") : '<p class="hs-empty">Nenhum paciente nesta etapa.</p>';
+    });
+    document.getElementById("count-lixeira").textContent=`${trash.length} registros`;
+    document.getElementById("triagem-lixeira").innerHTML=trash.length?trash.map(t=>`<article class="hs-patient-row"><div><strong>${escapeHTML(t.nome)}</strong><small>Excluído em ${new Date(t.deletedAt).toLocaleString("pt-BR")}</small></div><button class="btn-secondary" onclick="restaurarTriagem(${Number(t.id)})">↶ Restaurar</button></article>`).join(""):'<p class="hs-empty">A lixeira está vazia.</p>';
+  } catch(e) { console.error(e); }
+}
 
 function carregarPacientes() {
   fetch("/pacientes")
@@ -199,6 +254,7 @@ function salvar() {
     resultado.className = risco;
     resultado.innerHTML = "Classificação: " + risco.toUpperCase();
     alert("Triagem salva com sucesso!");
+    carregarTriagens();
   });
 }
 
@@ -207,6 +263,7 @@ carregarPacientes();
 
 // Atualiza a lista automaticamente a cada 10 segundos
 setInterval(carregarPacientes, 10000);
+setInterval(carregarTriagens, 10000);
 
 </script>
 

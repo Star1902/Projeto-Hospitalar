@@ -559,7 +559,7 @@
   <link rel="stylesheet" href="css/hospital-premium.css">
   <link rel="stylesheet" href="css/redesign.css?v=2">
 </head>
-<body>
+<body>\n<script src=js/hospital-auth.js></script>
 
   <!-- Top Navbar -->
   <header class="navbar">
@@ -583,7 +583,16 @@
     </div>
   </header>
 
-  <div class="container">
+  <div class="container">\n\n    <section class="hs-admin-metrics">
+      <div class="hs-admin-metric"><span>USUÁRIOS CADASTRADOS</span><strong id="metricUsuarios">—</strong></div>
+      <div class="hs-admin-metric"><span>PACIENTES REGISTRADOS</span><strong id="metricPacientes">—</strong></div>
+      <div class="hs-admin-metric"><span>TRIAGENS</span><strong id="metricTriagens">—</strong></div>
+      <div class="hs-admin-metric"><span>CONSULTAS</span><strong id="metricConsultas">—</strong></div>
+      <div class="hs-admin-metric"><span>ITENS EM ESTOQUE</span><strong id="metricEstoque">—</strong></div>
+      <div class="hs-admin-metric hs-metric-warning"><span>ESTOQUE BAIXO</span><strong id="metricBaixo">—</strong></div>
+    </section>
+
+    
 
     <!-- Quick Access Sector Bar -->
     <section class="quick-access-panel">
@@ -1018,6 +1027,7 @@
         return;
       }
 
+      if (senha.length < 8) { showToast("A senha precisa ter pelo menos 8 caracteres.", "error"); return; }
       btn.disabled = true;
       btn.innerHTML = "<span>⏳</span> Salvando...";
 
@@ -1071,8 +1081,8 @@
 
     // Logout
     function fazerLogout() {
-      localStorage.removeItem("hospital_user");
-      location.href = "index.html";
+      if (window.hospitalLogout) window.hospitalLogout();
+      else { localStorage.removeItem("hospital_user"); location.href = "index.html"; }
     }
 
     // ══════════════════════════════════════
@@ -1174,10 +1184,25 @@
       .catch(() => showToast("Erro ao remover medicamento.", "error"));
     }
 
+    async function carregarIndicadores() {
+      try {
+        const r = await fetch("/admin/indicadores");
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.erro || "Falha ao carregar indicadores");
+        document.getElementById("metricUsuarios").textContent = d.usuarios;
+        document.getElementById("metricPacientes").textContent = d.pacientes;
+        document.getElementById("metricTriagens").textContent = d.triagens;
+        document.getElementById("metricConsultas").textContent = d.consultas;
+        document.getElementById("metricEstoque").textContent = d.itensEstoque;
+        document.getElementById("metricBaixo").textContent = d.estoqueBaixo;
+      } catch (e) { console.error(e); }
+    }
+
     // Inicialização ao carregar página
     document.addEventListener("DOMContentLoaded", () => {
       carregarUsuarios();
       carregarEstoqueAdmin();
+      carregarIndicadores();
     });
   </script>
 <script src="js/hospital-navigation.js"></script>

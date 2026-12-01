@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head>
+<head>\n<meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="css/style.css">
   <style>
     .btn-tv {
@@ -69,7 +69,7 @@
   <link rel="stylesheet" href="css/redesign.css?v=2">
 </head>
 
-<body>
+<body>\n<script src=js/hospital-auth.js></script>
 
 <div class="container">
 
@@ -113,6 +113,10 @@
 
 let triagensCarregadas = [];
 
+async function atualizarStatusMedico(id,status) {
+  try { const r=await fetch(`/triagens/${id}/status`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status})}); if(!r.ok) {const d=await r.json(); throw new Error(d.erro);} carregar(); }
+  catch(e){alert(e.message || "Não foi possível atualizar o status.");}
+}
 function carregar() {
   fetch("/triagens")
     .then(r => r.json())
@@ -266,6 +270,8 @@ function salvar() {
   .then(() => {
 
     alert("Consulta salva");
+    const registro = triagensCarregadas.find(x => x.nome === paciente && x.status !== "atendido");
+    if (registro) atualizarStatusMedico(registro.id, "atendido");
 
     document.getElementById("diagnostico").value = "";
     document.getElementById("medicacao").value = "";

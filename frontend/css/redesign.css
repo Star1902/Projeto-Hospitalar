@@ -21,3 +21,53 @@ body:has(.tv-container){padding:0!important;background:radial-gradient(circle at
 @media(max-width:800px){body{padding:18px 12px!important}.container,main,.main-content,.content,.page-content,.dashboard-content{padding:20px!important;border-radius:16px!important}.topo-painel,.page-header,.section-header{align-items:flex-start;flex-direction:column}.triagem-grid,.medico-grid{grid-template-columns:1fr!important}.form-row,.linha{flex-direction:column!important;gap:0!important}.form-row>*,.linha>*{width:100%}.fila-item{align-items:flex-start;flex-direction:column}.fila-item button{width:100%}.botoes-card>*{flex:1}.tv-container{height:auto!important;min-height:100vh!important;width:94vw!important;flex-direction:column!important;padding:4vh 0}.tv-container .left-panel,.tv-container .right-panel{width:100%!important}.tv-container .local-number{font-size:22vw!important}.tv-container .patient-name{font-size:12vw!important}}
 @media(max-width:480px){h1{font-size:25px!important}h2{font-size:21px!important}.container,main{padding:17px!important}th,td{padding:10px;font-size:12px}.botoes button{flex:1}}
 @media print{body{padding:0!important;background:#fff!important}.container,main{box-shadow:none!important;border:0!important}.botoes,button,nav{display:none!important}}
+
+/* Hospital Sentinela · camada de acabamento transversal */
+:root{--hs-navy:#102d46;--hs-teal:#176b87;--hs-cyan:#42b8c5;--hs-bg:#f3f7fa;--hs-line:#dce7ed}
+body{background:radial-gradient(ellipse at 5% 0%,#e6f4f7 0,transparent 32%),#f3f7fa!important;color:#263f53!important}
+.container,main,.main-content,.content,.page-content,.dashboard-content{border:1px solid #e0e9ee!important;box-shadow:0 18px 48px rgba(16,45,70,.08)!important}
+h1,h2,h3{color:#102d46!important}
+button,.btn{background:linear-gradient(135deg,#176b87,#102d46)!important;border-radius:11px!important}
+input,select,textarea{border-radius:10px!important}
+a{color:#176b87}
+.hs-login-shell{max-width:480px!important;margin:7vh auto!important;padding:42px!important;text-align:center;background:#fff!important;border-radius:24px!important;box-shadow:0 24px 70px rgba(16,45,70,.13)!important}
+.hs-brand-mark{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 18px;border-radius:20px;background:linear-gradient(145deg,#42b8c5,#176b87);color:#fff;font-size:32px;font-weight:800;box-shadow:0 12px 25px #176b8733}
+.hs-eyebrow{font-size:10px!important;letter-spacing:.16em;font-weight:800;color:#4a8b9b!important}
+.hs-login-shell h2{font-size:26px!important;margin:12px 0 6px!important}
+.hs-login-subtitle,.hs-login-foot{color:#718394!important}
+.hs-login-shell input{margin:10px 0}
+.hs-login-shell button{width:100%;margin-top:12px;min-height:48px}
+.hs-access-denied{max-width:600px;margin:10vh auto;padding:40px;background:#fff;border-radius:20px;text-align:center;box-shadow:0 15px 45px #102d4615}
+.hs-triage-board{margin:28px 0;padding:24px;border:1px solid #dce7ed;border-radius:20px;background:#f9fcfd}
+.hs-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.hs-section-heading h2,.hs-section-heading h3{margin:0!important}
+.hs-triage-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hs-triage-column{min-width:0;padding:16px;border:1px solid #e1eaee;border-radius:16px;background:#fff}
+.hs-triage-column>h3{font-size:14px!important;display:flex;justify-content:space-between;gap:8px}
+.hs-triage-column>h3 span{display:inline-grid;place-items:center;min-width:25px;height:25px;padding:0 7px;border-radius:99px;background:#eaf4f7;color:#176b87}
+.hs-patient-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:12px;border:1px solid #e4edf0;border-radius:12px;background:#fff}
+.hs-patient-row>div{min-width:0;display:grid;gap:3px}
+.hs-patient-row strong{color:#183b52}
+.hs-patient-row small{color:#718394}
+.hs-risk{display:inline-flex;width:max-content;padding:3px 8px;border-radius:99px;font-size:10px;font-weight:800}
+.hs-risk-vermelho{background:#ffebed;color:#b42336}.hs-risk-amarelo{background:#fff5dc;color:#91630b}.hs-risk-verde{background:#e8f7ef;color:#17734f}
+.hs-status{font-size:11px;color:#718394;font-weight:700}
+.hs-empty{padding:14px 4px;color:#91a1ac;font-size:12px}
+.hs-trash{margin-top:20px;padding-top:18px;border-top:1px solid #e2ebef}
+.hs-trash .hs-section-heading{margin-bottom:8px}
+.btn-danger{background:#fff0f1!important;color:#ad3345!important;border:1px solid #f3cbd1!important;box-shadow:none!important}
+.btn-secondary,.btn-voltar{background:#edf4f6!important;color:#31546a!important;border:1px solid #d8e5e9!important;box-shadow:none!important}
+@media(max-width:850px){.hs-triage-columns{grid-template-columns:1fr}.hs-login-shell{margin:24px auto!important;padding:28px!important}.hs-patient-row{align-items:flex-start;flex-direction:column}}
+
+.hospital-topbar{position:relative;z-index:20;display:flex;align-items:center;gap:10px;justify-content:space-between;width:min(100%,1240px);margin:0 auto 20px;padding:13px 18px;background:linear-gradient(110deg,#102d46,#176b87);border-radius:15px;box-shadow:0 10px 28px #102d4622}
+.hospital-brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800}.hospital-brand small{display:block;color:#c0dce4;font-size:10px;font-weight:500}.hospital-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#42b8c5;color:#fff;font-size:19px}
+.hospital-back,.hospital-logout{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 13px;border-radius:9px;background:#ffffff18!important;border:1px solid #ffffff35!important;color:#fff!important;text-decoration:none;font-size:12px;font-weight:700;box-shadow:none!important}
+.hospital-logout{cursor:pointer}.hospital-back:hover,.hospital-logout:hover{background:#ffffff2b!important}
+@media(max-width:600px){.hospital-topbar{flex-wrap:wrap}.hospital-brand{flex:1}.hospital-back,.hospital-logout{font-size:11px}}
+
+.hs-admin-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.hs-admin-metric{display:flex;flex-direction:column;gap:8px;padding:17px 19px;border:1px solid #dce7ed;border-radius:15px;background:linear-gradient(145deg,#fff,#f7fbfc);box-shadow:0 7px 20px #102d4609}
+.hs-admin-metric span{font-size:10px;font-weight:800;letter-spacing:.08em;color:#718394}
+.hs-admin-metric strong{font-size:27px;line-height:1;color:#102d46}
+.hs-metric-warning{background:#fffaf0;border-color:#f1dfb9}.hs-metric-warning strong{color:#9b6811}
+@media(max-width:650px){.hs-admin-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}

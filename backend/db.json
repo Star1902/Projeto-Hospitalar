@@ -1,21 +1,5 @@
 {
-  "usuarios": [
-    {
-      "usuario": "triagem",
-      "senha": "123",
-      "tipo": "triagem"
-    },
-    {
-      "usuario": "medico",
-      "senha": "123",
-      "tipo": "medico"
-    },
-    {
-      "usuario": "atendimento",
-      "senha": "123",
-      "tipo": "atendimento"
-    }
-  ],
+  "usuarios": [],
   "pacientes": [
     {
       "id": 1776857728699,
@@ -554,5 +538,6 @@
       "paciente": "teste",
       "hora": "08:13"
     }
-  ]
+  ],
+  "triagens_lixeira": []
 }

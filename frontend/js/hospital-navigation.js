@@ -32,5 +32,10 @@
   const back = document.createElement('a'); back.className = 'hospital-back';
   back.href = backTargets[file] || 'index.html'; back.setAttribute('aria-label','Voltar ao painel anterior');
   back.textContent = '← Voltar';
-  bar.append(brand, back); document.body.prepend(bar);
+  const logout = document.createElement('button');
+  logout.className = 'hospital-logout';
+  logout.type = 'button';
+  logout.textContent = 'Sair';
+  logout.addEventListener('click', () => window.hospitalLogout ? window.hospitalLogout() : location.replace('index.html'));
+  bar.append(brand, back, logout); document.body.prepend(bar);
 })();
