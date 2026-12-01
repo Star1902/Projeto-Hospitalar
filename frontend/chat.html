@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102d4f">
+  <title>Comunicação interna | Hospital Sentinela</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/chat.css">
+</head>
+<body>
+  <header class="chat-topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">✚</span><span><strong>Hospital Sentinela</strong><small>Comunicação interna</small></span></a>
+    <div class="top-status"><span class="status-dot"></span> Canal interno <span class="top-divider"></span><a href="index.html">Voltar ao sistema</a></div>
+  </header>
+
+  <main class="chat-shell">
+    <aside class="chat-sidebar">
+      <div class="sidebar-heading"><div><span class="eyebrow">HOSPITAL SENTINELA</span><h1>Mensagens</h1></div><span class="message-icon">✉</span></div>
+      <div class="channel-card active"><span class="channel-symbol">✚</span><span><strong>Comunicação geral</strong><small>Todos os setores</small></span><span class="active-indicator"></span></div>
+      <div class="sidebar-info"><span class="info-icon">ⓘ</span><p>Use este espaço para alinhar rotinas e compartilhar informações de trabalho entre as equipes.</p></div>
+      <div class="sidebar-footer"><span class="secure-icon">▣</span><span><strong>Ambiente institucional</strong><small>Evite enviar dados pessoais ou informações clínicas de pacientes.</small></span></div>
+    </aside>
+
+    <section class="conversation">
+      <div class="conversation-head"><div class="conversation-title"><div class="group-avatar">✚</div><div><h2>Comunicação geral</h2><p><span class="status-dot"></span> Mensagens compartilhadas entre setores</p></div></div><div class="head-tag">HOSPITAL SENTINELA</div></div>
+
+      <section class="identity-panel" id="identityPanel">
+        <div class="identity-copy"><strong>Identifique-se para participar</strong><span>Informe como sua equipe reconhecerá suas mensagens.</span></div>
+        <div class="identity-fields">
+          <input id="senderName" maxlength="60" placeholder="Seu nome" autocomplete="name">
+          <select id="senderSector"><option value="">Selecione seu setor</option><option>Recepção</option><option>Enfermagem</option><option>Equipe médica</option><option>Almoxarifado</option><option>Administração</option><option>Outro setor</option></select>
+          <button id="saveIdentity" type="button">Confirmar</button>
+        </div>
+      </section>
+
+      <div class="messages-area" id="messagesArea" aria-live="polite">
+        <div class="welcome-card"><div class="welcome-symbol">✚</div><h3>Bem-vindo à comunicação interna</h3><p>Este canal conecta as equipes do Hospital Sentinela em um só lugar.</p></div>
+        <div id="messagesList" class="messages-list"></div>
+      </div>
+
+      <form class="composer" id="messageForm">
+        <label class="composer-label" for="messageInput">Mensagem para a equipe</label>
+        <div class="composer-row"><textarea id="messageInput" rows="1" maxlength="2000" placeholder="Escreva sua mensagem..." disabled></textarea><button id="sendButton" type="submit" disabled aria-label="Enviar mensagem"><span>Enviar</span><b>➤</b></button></div>
+        <div class="composer-foot"><span id="identityHint">Confirme seu nome e setor para enviar mensagens.</span><span>Enter para enviar · Shift + Enter para nova linha</span></div>
+      </form>
+    </section>
+  </main>
+  <script src="js/chat.js"></script>
+</body>
+</html>

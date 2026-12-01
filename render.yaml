@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: hospital-sentinela
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: hospital-sentinela-data
+      mountPath: /var/data
+      sizeGB: 1

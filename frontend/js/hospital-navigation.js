@@ -15,12 +15,12 @@
     return;
   }
   const backTargets = {
-    'atendimento.html':'index.html', 'triagem.html':'index.html',
+    'atendimento.html':'index.html', 'triagem.html':'index.html', 'chat.html':'index.html',
     'medico.html':'index.html', 'medicacoes.html':'medico.html', 'alta.html':'medico.html'
   };
   const labels = {
     'atendimento.html':'Recepção e cadastro', 'triagem.html':'Triagem de enfermagem',
-    'medico.html':'Painel médico', 'medicacoes.html':'Medicações prescritas', 'alta.html':'Alta médica'
+    'medico.html':'Painel médico', 'chat.html':'Comunicação interna', 'medicacoes.html':'Medicações prescritas', 'alta.html':'Alta médica'
   };
   const bar = document.createElement('header');
   bar.className = 'hospital-topbar';
@@ -32,5 +32,6 @@
   const back = document.createElement('a'); back.className = 'hospital-back';
   back.href = backTargets[file] || 'index.html'; back.setAttribute('aria-label','Voltar ao painel anterior');
   back.textContent = '← Voltar';
-  bar.append(brand, back); document.body.prepend(bar);
+  const chat = document.createElement('a'); chat.className = 'hospital-back'; chat.href = 'chat.html'; chat.textContent = '✉ Chat interno';
+  bar.append(brand, chat, back); document.body.prepend(bar);
 })();

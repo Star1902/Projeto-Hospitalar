@@ -19,7 +19,7 @@ app.use(express.static(FRONTEND_DIR));
 function emptyDB() {
   return {
     usuarios: [], pacientes: [], triagens: [], consultas: [],
-    tv_chamada: null, tv_historico: [], estoque: [], estoque_historico: []
+    tv_chamada: null, tv_historico: [], estoque: [], estoque_historico: [], chat_mensagens: []
   };
 }
 
@@ -95,6 +95,33 @@ app.delete("/usuarios/:login", (req, res) => {
   if (index < 0) return res.status(404).json({ erro: "Usuário não encontrado." });
   db.usuarios.splice(index, 1); writeDB(db);
   res.json({ mensagem: "Usuário removido." });
+});
+
+// CHAT INTERNO — mensagens persistidas no mesmo banco do sistema
+app.get("/chat/mensagens", (req, res) => {
+  const db = readDB();
+  const desde = Number(req.query.desde || 0);
+  const mensagens = db.chat_mensagens
+    .filter(m => !desde || Number(m.id) > desde)
+    .slice(-200);
+  res.json(mensagens);
+});
+
+app.post("/chat/mensagens", (req, res) => {
+  const nome = String(req.body.nome || "").trim().slice(0, 60);
+  const setor = String(req.body.setor || "").trim().slice(0, 40);
+  const texto = String(req.body.texto || "").trim().slice(0, 2000);
+  if (!nome || !setor || !texto)
+    return res.status(400).json({ erro: "Informe nome, setor e mensagem." });
+  const db = readDB();
+  const mensagem = {
+    id: Date.now(), nome, setor, texto,
+    hora: new Date().toISOString()
+  };
+  db.chat_mensagens.push(mensagem);
+  db.chat_mensagens = db.chat_mensagens.slice(-1000);
+  writeDB(db);
+  res.status(201).json(mensagem);
 });
 
 // ATENDIMENTO
