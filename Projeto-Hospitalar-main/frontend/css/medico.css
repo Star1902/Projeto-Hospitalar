@@ -1,0 +1,761 @@
+/* ============================================================
+   MEDICO.CSS - PAINEL MÉDICO DESKTOP / TELA CHEIA
+   ============================================================ */
+
+:root {
+    --azul-escuro: #06345b;
+    --azul: #0877c9;
+    --azul-hover: #0565a8;
+    --vermelho: #d71920;
+    --vermelho-hover: #b51218;
+    --verde: #159447;
+    --amarelo: #e0a000;
+
+    --fundo: #e9eef3;
+    --branco: #ffffff;
+    --borda: #ccd8e2;
+    --texto: #263746;
+    --cinza: #647585;
+
+    --sombra: 0 2px 8px rgba(0, 35, 70, 0.12);
+}
+
+
+/* ============================================================
+   CONFIGURAÇÃO GERAL
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html,
+body {
+    width: 100%;
+    min-width: 1100px;
+    min-height: 100vh;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+    padding: 12px;
+}
+
+
+/* ============================================================
+   CONTAINER - OCUPA TODA A TELA
+   ============================================================ */
+
+.container {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+}
+
+
+/* ============================================================
+   CABEÇALHO
+   ============================================================ */
+
+.container > div:first-child {
+    width: 100%;
+    min-height: 64px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--borda);
+    border-radius: 5px;
+
+    padding: 12px 20px;
+
+    box-shadow: var(--sombra);
+
+    position: relative;
+}
+
+.container > div:first-child::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--azul-escuro) 0%,
+            var(--azul) 75%,
+            var(--vermelho) 75%,
+            var(--vermelho) 100%
+        );
+}
+
+
+/* Título */
+
+.container > div:first-child h2 {
+    color: var(--azul-escuro) !important;
+    font-size: 22px;
+}
+
+
+/* Botão TV */
+
+.container > div:first-child button {
+    background: var(--azul) !important;
+
+    color: white !important;
+
+    border: none !important;
+
+    padding: 9px 16px !important;
+
+    border-radius: 4px !important;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.container > div:first-child button:hover {
+    background: var(--azul-hover) !important;
+}
+
+
+/* ============================================================
+   CONSULTÓRIO
+   ============================================================ */
+
+.consultorio-box {
+    width: 100%;
+
+    min-height: 55px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 10px 18px;
+
+    margin: 10px 0;
+
+    background: white;
+
+    border: 1px solid var(--borda);
+
+    border-left: 4px solid var(--vermelho);
+
+    border-radius: 5px;
+
+    box-shadow: var(--sombra);
+}
+
+.consultorio-box label {
+    color: var(--azul-escuro);
+}
+
+.consultorio-box input {
+    width: 65px;
+
+    height: 32px;
+
+    text-align: center;
+
+    border: 1px solid #b9c8d5;
+
+    border-radius: 4px;
+
+    background: #f7fafc;
+
+    color: var(--azul-escuro);
+
+    font-weight: bold;
+}
+
+.consultorio-box span {
+    color: var(--cinza) !important;
+}
+
+
+/* ============================================================
+   ÁREA PRINCIPAL
+   ============================================================ */
+
+.medico-grid {
+    width: 100%;
+
+    display: grid;
+
+    /*
+       MAIS ESPAÇO PARA A TELA DO COMPUTADOR
+    */
+
+    grid-template-columns: 400px minmax(0, 1fr);
+
+    gap: 12px;
+
+    align-items: stretch;
+}
+
+
+/* ============================================================
+   COLUNA DA FILA
+   ============================================================ */
+
+.coluna-fila {
+    width: 100%;
+
+    height: calc(100vh - 155px);
+
+    min-height: 650px;
+
+    background: white;
+
+    padding: 18px;
+
+    border: 1px solid var(--borda);
+
+    border-radius: 5px;
+
+    box-shadow: var(--sombra);
+
+    overflow-y: auto;
+}
+
+.coluna-fila h3 {
+    color: var(--azul-escuro) !important;
+
+    font-size: 18px;
+
+    margin-bottom: 15px !important;
+
+    padding-bottom: 10px;
+
+    border-bottom: 2px solid #e2e8f0;
+
+    position: relative;
+}
+
+.coluna-fila h3::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: -2px;
+    left: 0;
+
+    width: 60px;
+    height: 2px;
+
+    background: var(--vermelho);
+}
+
+
+/* ============================================================
+   CARDS DOS PACIENTES
+   ============================================================ */
+
+.card-paciente {
+    width: 100%;
+
+    background: #ffffff;
+
+    border: 1px solid #d5dfe7;
+
+    border-left: 5px solid #aab9c5;
+
+    border-radius: 4px;
+
+    padding: 13px;
+
+    margin-bottom: 10px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.card-paciente:hover {
+    background: #f7fbfe;
+
+    box-shadow: 0 3px 10px rgba(0, 40, 80, 0.12);
+}
+
+.card-paciente.selecionado {
+    background: #edf7ff;
+
+    border-left-color: var(--azul);
+
+    box-shadow:
+        inset 0 0 0 1px rgba(8, 119, 201, 0.15);
+}
+
+
+/* Nome */
+
+.card-paciente strong {
+    color: var(--azul-escuro);
+
+    font-size: 14px;
+}
+
+
+/* Informações */
+
+.card-paciente p {
+    color: #4a5568 !important;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   CORES DE RISCO
+   ============================================================ */
+
+.card-paciente:has(.badge-risco.vermelho) {
+    border-left-color: var(--vermelho);
+}
+
+.card-paciente:has(.badge-risco.amarelo) {
+    border-left-color: var(--amarelo);
+}
+
+.card-paciente:has(.badge-risco.verde) {
+    border-left-color: var(--verde);
+}
+
+
+/* ============================================================
+   BADGES
+   ============================================================ */
+
+.badge-risco {
+    display: inline-block;
+
+    padding: 4px 8px;
+
+    border-radius: 3px;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+}
+
+.badge-risco.vermelho {
+    background: #fde2e3;
+    color: #a90008;
+    border: 1px solid #efb7bb;
+}
+
+.badge-risco.amarelo {
+    background: #fff2c7;
+    color: #805d00;
+    border: 1px solid #ead47b;
+}
+
+.badge-risco.verde {
+    background: #dcf3e4;
+    color: #146c38;
+    border: 1px solid #b4ddc3;
+}
+
+
+/* ============================================================
+   BOTÕES DOS CARDS
+   ============================================================ */
+
+.botoes-card {
+    display: flex;
+
+    gap: 7px;
+
+    margin-top: 10px;
+}
+
+.botoes-card button {
+    flex: 1;
+
+    height: 32px;
+
+    border: none;
+
+    border-radius: 4px;
+
+    color: white;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.btn-tv {
+    background: var(--vermelho);
+}
+
+.btn-tv:hover {
+    background: var(--vermelho-hover);
+}
+
+.btn-atender {
+    background: var(--azul);
+}
+
+.btn-atender:hover {
+    background: var(--azul-hover);
+}
+
+
+/* ============================================================
+   BOTÃO ATUALIZAR
+   ============================================================ */
+
+.coluna-fila > button {
+    width: 100% !important;
+
+    height: 36px;
+
+    margin-top: 5px !important;
+
+    background: #687987 !important;
+
+    border: none !important;
+
+    border-radius: 4px !important;
+
+    color: white !important;
+
+    cursor: pointer;
+}
+
+.coluna-fila > button:hover {
+    background: #536472 !important;
+}
+
+
+/* ============================================================
+   COLUNA DO ATENDIMENTO
+   ============================================================ */
+
+.coluna-form {
+    width: 100%;
+
+    height: calc(100vh - 155px);
+
+    min-height: 650px;
+
+    background: white;
+
+    padding: 25px 30px;
+
+    border: 1px solid var(--borda);
+
+    border-radius: 5px;
+
+    box-shadow: var(--sombra);
+
+    overflow-y: auto;
+
+    position: relative;
+}
+
+
+/* Barra azul/vermelha superior */
+
+.coluna-form::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: var(--azul);
+}
+
+.coluna-form::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    width: 90px;
+    height: 4px;
+
+    background: var(--vermelho);
+}
+
+
+/* ============================================================
+   TÍTULO
+   ============================================================ */
+
+.coluna-form h3 {
+    color: var(--azul-escuro) !important;
+
+    font-size: 20px;
+
+    margin-bottom: 20px !important;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid #dce5ec;
+}
+
+
+/* ============================================================
+   ALERTA DE ALERGIA
+   ============================================================ */
+
+.alerta-alergia {
+    display: none;
+
+    padding: 12px 15px;
+
+    margin-bottom: 18px;
+
+    background: #fff0f1;
+
+    border: 1px solid #efb8bd;
+
+    border-left: 5px solid var(--vermelho);
+
+    border-radius: 4px;
+
+    color: #9d1017;
+
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   FORMULÁRIO
+   ============================================================ */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #334e63;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   CAMPOS
+   ============================================================ */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #c6d2dc;
+
+    border-radius: 4px;
+
+    background: #f9fbfc;
+
+    color: #263746;
+
+    font-size: 14px;
+
+    transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+
+    background: white;
+
+    border-color: var(--azul);
+
+    box-shadow:
+        0 0 0 3px rgba(8, 119, 201, 0.10);
+}
+
+
+/* Paciente readonly */
+
+#paciente {
+    background: #e8eff4 !important;
+
+    color: var(--azul-escuro);
+
+    font-weight: 700;
+
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   TEXTAREA
+   ============================================================ */
+
+.form-group textarea {
+    height: 150px;
+
+    resize: none;
+
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   BOTÕES DE AÇÃO
+   ============================================================ */
+
+.botoes-acao {
+    display: grid;
+
+    grid-template-columns: 230px minmax(200px, 1fr);
+
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+.botoes-acao button {
+    width: 100%;
+
+    height: 46px;
+
+    border: none;
+
+    border-radius: 4px;
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.btn-pdf {
+    background: var(--vermelho);
+}
+
+.btn-pdf:hover {
+    background: var(--vermelho-hover);
+}
+
+.btn-salvar {
+    background: var(--azul);
+}
+
+.btn-salvar:hover {
+    background: var(--azul-hover);
+}
+
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+
+.coluna-fila::-webkit-scrollbar,
+.coluna-form::-webkit-scrollbar {
+    width: 8px;
+}
+
+.coluna-fila::-webkit-scrollbar-track,
+.coluna-form::-webkit-scrollbar-track {
+    background: #edf2f6;
+}
+
+.coluna-fila::-webkit-scrollbar-thumb,
+.coluna-form::-webkit-scrollbar-thumb {
+    background: #9eafbd;
+
+    border-radius: 5px;
+}
+
+.coluna-fila::-webkit-scrollbar-thumb:hover,
+.coluna-form::-webkit-scrollbar-thumb:hover {
+    background: var(--azul);
+}
+
+
+/* ============================================================
+   TELAS GRANDES
+   ============================================================ */
+
+@media (min-width: 1600px) {
+
+    body {
+        padding: 15px 20px;
+    }
+
+    .medico-grid {
+        grid-template-columns: 430px minmax(0, 1fr);
+    }
+
+    .coluna-form {
+        padding: 30px 40px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        font-size: 15px;
+    }
+}
+
+
+/* ============================================================
+   NOTEBOOK / MONITOR MENOR
+   ============================================================ */
+
+@media (min-width: 1100px) and (max-width: 1300px) {
+
+    body {
+        padding: 8px;
+    }
+
+    .medico-grid {
+        grid-template-columns: 340px minmax(0, 1fr);
+    }
+
+    .coluna-form {
+        padding: 20px;
+    }
+}
