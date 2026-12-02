@@ -1,0 +1,55 @@
+{
+  "usuarios": [
+    {
+      "usuario": "triagem",
+      "senha": "123",
+      "tipo": "triagem"
+    },
+    {
+      "usuario": "medico",
+      "senha": "123",
+      "tipo": "medico"
+    },
+    {
+      "usuario": "atendimento",
+      "senha": "123",
+      "tipo": "atendimento"
+    }
+  ],
+  "pacientes": [
+    {
+      "id": 1776857728699,
+      "nome": "",
+      "cpf": "",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-04-22T11:35:28.699Z"
+    }
+  ],
+  "triagens": [],
+  "consultas": [],
+  "tv_chamada": null,
+  "tv_historico": [],
+  "estoque": [
+    {
+      "id": 1796170665957,
+      "nome": "Soro fisiológico",
+      "quantidade": 12,
+      "unidade": "frascos",
+      "categoria": "Solução",
+      "createdAt": "2026-12-02T00:17:45.957Z"
+    }
+  ],
+  "estoque_historico": [
+    {
+      "id": 1796170665958,
+      "tipo": "entrada",
+      "nome": "Soro fisiológico",
+      "quantidade": 12,
+      "unidade": "frascos",
+      "responsavel": "Almoxarifado",
+      "observacao": "",
+      "createdAt": "2026-12-02T00:17:45.958Z"
+    }
+  ]
+}

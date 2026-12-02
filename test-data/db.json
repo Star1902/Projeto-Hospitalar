@@ -1,0 +1,66 @@
+{
+  "usuarios": [
+    {
+      "usuario": "triagem",
+      "senha": "123",
+      "tipo": "triagem"
+    },
+    {
+      "usuario": "medico",
+      "senha": "123",
+      "tipo": "medico"
+    },
+    {
+      "usuario": "atendimento",
+      "senha": "123",
+      "tipo": "atendimento"
+    }
+  ],
+  "pacientes": [
+    {
+      "id": 1776857728699,
+      "nome": "",
+      "cpf": "",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-04-22T11:35:28.699Z"
+    }
+  ],
+  "triagens": [],
+  "consultas": [],
+  "tv_chamada": null,
+  "tv_historico": [],
+  "estoque": [],
+  "estoque_historico": [
+    {
+      "id": 1796170600328,
+      "tipo": "exclusao",
+      "nome": "Gaze estéril 10x10",
+      "quantidade": 20,
+      "unidade": "pacotes",
+      "responsavel": "Almoxarifado",
+      "observacao": "Cadastro removido do estoque",
+      "createdAt": "2026-12-02T00:16:40.328Z"
+    },
+    {
+      "id": 1796170600327,
+      "tipo": "saida",
+      "nome": "Gaze estéril",
+      "quantidade": 5,
+      "unidade": "pacotes",
+      "responsavel": "Almoxarifado",
+      "observacao": "",
+      "createdAt": "2026-12-02T00:16:40.327Z"
+    },
+    {
+      "id": 1796170600326,
+      "tipo": "entrada",
+      "nome": "Gaze estéril",
+      "quantidade": 25,
+      "unidade": "pacotes",
+      "responsavel": "Almoxarifado",
+      "observacao": "",
+      "createdAt": "2026-12-02T00:16:40.326Z"
+    }
+  ]
+}

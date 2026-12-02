@@ -3,7 +3,7 @@ services:
     name: hospital-sentinela
     runtime: node
     plan: starter
-    buildCommand: npm ci
+    buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /health
     envVars:
@@ -11,12 +11,6 @@ services:
         value: production
       - key: DATA_DIR
         value: /var/data
-      - key: TOKEN_SECRET
-        generateValue: true
-      - key: ADMIN_USER
-        sync: false
-      - key: ADMIN_PASSWORD
-        sync: false
     disk:
       name: hospital-sentinela-data
       mountPath: /var/data

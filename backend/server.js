@@ -31,20 +31,55 @@ app.get("/", (req, res) => {
   }
 });
 
-// Banco de dados em memória
-const db = {
-  usuarios: [
-    { usuario: "admin", senha: "123", tipo: "atendimento" },
-    { usuario: "atendimento", senha: "123", tipo: "atendimento" },
-    { usuario: "triagem", senha: "123", tipo: "triagem" },
-    { usuario: "medico", senha: "123", tipo: "medico" }
-  ],
-  pacientes: [],
-  triagens: [],
-  consultas: [],
-  tv_chamada: null,
-  tv_historico: []
-};
+// Banco de dados persistente (Render: DATA_DIR=/var/data)
+const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "data");
+const DB_FILE = path.join(DATA_DIR, "db.json");
+const SEED_DB_FILE = path.join(__dirname, "db.json");
+
+function emptyDB() {
+  return {
+    usuarios: [], pacientes: [], triagens: [], consultas: [],
+    tv_chamada: null, tv_historico: [], estoque: [], estoque_historico: []
+  };
+}
+
+function ensureDB() {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  if (!fs.existsSync(DB_FILE)) {
+    let initial = emptyDB();
+    if (fs.existsSync(SEED_DB_FILE)) {
+      try {
+        initial = { ...initial, ...JSON.parse(fs.readFileSync(SEED_DB_FILE, "utf8")) };
+      } catch (error) {
+        console.error("Não foi possível ler o banco inicial:", error.message);
+      }
+    }
+    fs.writeFileSync(DB_FILE, JSON.stringify(initial, null, 2));
+  }
+}
+
+function readDB() {
+  ensureDB();
+  const loaded = JSON.parse(fs.readFileSync(DB_FILE, "utf8"));
+  const defaults = emptyDB();
+  for (const key of Object.keys(defaults)) {
+    if (loaded[key] === undefined || loaded[key] === null) loaded[key] = defaults[key];
+  }
+  return loaded;
+}
+
+function writeDB() {
+  ensureDB();
+  const temporaryFile = DB_FILE + ".tmp";
+  fs.writeFileSync(temporaryFile, JSON.stringify(db, null, 2));
+  fs.renameSync(temporaryFile, DB_FILE);
+}
+
+function nextId(items) {
+  return items.reduce((max, item) => Math.max(max, Number(item.id) || 0), Date.now() - 1) + 1;
+}
+
+const db = readDB();
 
 // LOGIN
 app.post("/login", (req, res) => {
@@ -77,6 +112,7 @@ app.post("/atendimento", (req, res) => {
   };
 
   db.pacientes.push(paciente);
+  writeDB();
   res.json(paciente);
 });
 
@@ -115,6 +151,7 @@ app.post("/triagem", (req, res) => {
     };
 
     db.triagens.push(triagem);
+    writeDB();
     res.json(triagem);
   } catch (error) {
     res.status(500).json({ erro: "Erro ao processar triagem." });
@@ -142,6 +179,7 @@ app.post("/tv/chamar", (req, res) => {
   db.tv_chamada = chamada;
   db.tv_historico.unshift(chamada);
   if (db.tv_historico.length > 5) db.tv_historico.pop();
+  writeDB();
 
   res.json(chamada);
 });
@@ -185,11 +223,119 @@ app.post("/consulta", (req, res) => {
   };
 
   db.consultas.push(consulta);
+  writeDB();
   res.json(consulta);
 });
 
 app.get("/medicacoes", (req, res) => {
   res.json(db.consultas);
+});
+
+// ALMOXARIFADO — estoque e histórico persistidos no banco JSON
+app.get("/estoque", (req, res) => {
+  res.json([...db.estoque].sort((a, b) =>
+    String(a.nome).localeCompare(String(b.nome), "pt-BR")
+  ));
+});
+
+app.get("/estoque/historico", (req, res) => {
+  res.json(db.estoque_historico.slice(0, 100));
+});
+
+app.post("/estoque", (req, res) => {
+  const nome = String(req.body.nome || "").trim().slice(0, 140);
+  const quantidade = Number(req.body.quantidade);
+  const unidade = String(req.body.unidade || "unidades").trim().slice(0, 40);
+  const categoria = String(req.body.categoria || "Geral").trim().slice(0, 80);
+  const responsavel = String(req.body.responsavel || "Almoxarifado").trim().slice(0, 100);
+
+  if (!nome) return res.status(400).json({ erro: "Informe o nome do item." });
+  if (!Number.isSafeInteger(quantidade) || quantidade <= 0)
+    return res.status(400).json({ erro: "A quantidade deve ser um número inteiro maior que zero." });
+
+  let item = db.estoque.find(m => m.nome.toLocaleLowerCase("pt-BR") === nome.toLocaleLowerCase("pt-BR"));
+  const tipo = item ? "reposicao" : "entrada";
+  if (item) {
+    item.quantidade = Number(item.quantidade || 0) + quantidade;
+    item.unidade = unidade || item.unidade;
+    item.categoria = categoria || item.categoria;
+  } else {
+    item = { id: nextId(db.estoque), nome, quantidade, unidade, categoria, createdAt: new Date().toISOString() };
+    db.estoque.push(item);
+  }
+
+  db.estoque_historico.unshift({
+    id: nextId(db.estoque_historico), tipo, nome: item.nome, quantidade,
+    unidade: item.unidade, responsavel, observacao: String(req.body.observacao || "").slice(0, 500),
+    createdAt: new Date().toISOString()
+  });
+  db.estoque_historico = db.estoque_historico.slice(0, 500);
+  writeDB();
+  res.status(201).json({ mensagem: tipo === "entrada" ? "Item cadastrado com sucesso." : "Estoque atualizado com sucesso.", medicamento: item });
+});
+
+// PATCH recebe quantidade como ajuste: positiva = entrada, negativa = saída
+app.patch("/estoque/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const ajuste = Number(req.body.quantidade);
+  if (!Number.isSafeInteger(id) || !Number.isSafeInteger(ajuste) || ajuste === 0)
+    return res.status(400).json({ erro: "Informe um item válido e um ajuste inteiro diferente de zero." });
+
+  const item = db.estoque.find(m => Number(m.id) === id);
+  if (!item) return res.status(404).json({ erro: "Item não encontrado." });
+  const novoTotal = Number(item.quantidade || 0) + ajuste;
+  if (novoTotal < 0) return res.status(400).json({ erro: "A saída não pode deixar o estoque negativo." });
+
+  item.quantidade = novoTotal;
+  db.estoque_historico.unshift({
+    id: nextId(db.estoque_historico), tipo: ajuste > 0 ? "reposicao" : "saida",
+    nome: item.nome, quantidade: Math.abs(ajuste), unidade: item.unidade,
+    responsavel: String(req.body.responsavel || "Almoxarifado").slice(0, 100),
+    observacao: String(req.body.observacao || "").slice(0, 500),
+    createdAt: new Date().toISOString()
+  });
+  db.estoque_historico = db.estoque_historico.slice(0, 500);
+  writeDB();
+  res.json({ mensagem: "Movimentação registrada com sucesso.", medicamento: item });
+});
+
+// Atualiza os dados cadastrais sem alterar o saldo do estoque
+app.put("/estoque/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const item = db.estoque.find(m => Number(m.id) === id);
+  if (!item) return res.status(404).json({ erro: "Item não encontrado." });
+
+  const nome = String(req.body.nome || "").trim().slice(0, 140);
+  const categoria = String(req.body.categoria || "").trim().slice(0, 80);
+  const unidade = String(req.body.unidade || "").trim().slice(0, 40);
+  if (!nome || !categoria || !unidade)
+    return res.status(400).json({ erro: "Nome, categoria e unidade são obrigatórios." });
+
+  const duplicado = db.estoque.find(m => Number(m.id) !== id && m.nome.toLocaleLowerCase("pt-BR") === nome.toLocaleLowerCase("pt-BR"));
+  if (duplicado) return res.status(409).json({ erro: "Já existe um item com esse nome." });
+
+  item.nome = nome;
+  item.categoria = categoria;
+  item.unidade = unidade;
+  writeDB();
+  res.json({ mensagem: "Cadastro atualizado com sucesso.", medicamento: item });
+});
+
+app.delete("/estoque/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const index = db.estoque.findIndex(m => Number(m.id) === id);
+  if (index < 0) return res.status(404).json({ erro: "Item não encontrado." });
+
+  const [removido] = db.estoque.splice(index, 1);
+  db.estoque_historico.unshift({
+    id: nextId(db.estoque_historico), tipo: "exclusao", nome: removido.nome,
+    quantidade: Number(removido.quantidade || 0), unidade: removido.unidade,
+    responsavel: String(req.body?.responsavel || "Almoxarifado").slice(0, 100),
+    observacao: "Cadastro removido do estoque", createdAt: new Date().toISOString()
+  });
+  db.estoque_historico = db.estoque_historico.slice(0, 500);
+  writeDB();
+  res.json({ mensagem: "Item removido do estoque.", medicamento: removido });
 });
 
 // GERAR PDF DA ALTA (USANDO PDFKIT VIA BUFFER)
@@ -263,4 +409,5 @@ app.use((error, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Servidor rodando na porta ${PORT}`));
+ensureDB();
+app.listen(PORT, "0.0.0.0", () => console.log(`Hospital Sentinela rodando na porta ${PORT}; dados em ${DB_FILE}`));

@@ -16,11 +16,11 @@
   }
   const backTargets = {
     'atendimento.html':'index.html', 'triagem.html':'index.html',
-    'medico.html':'index.html', 'medicacoes.html':'medico.html', 'alta.html':'medico.html'
+    'medico.html':'index.html', 'medicacoes.html':'medico.html', 'alta.html':'medico.html', 'almoxarifado.html':'index.html'
   };
   const labels = {
     'atendimento.html':'Recepção e cadastro', 'triagem.html':'Triagem de enfermagem',
-    'medico.html':'Painel médico', 'medicacoes.html':'Medicações prescritas', 'alta.html':'Alta médica'
+    'medico.html':'Painel médico', 'medicacoes.html':'Medicações prescritas', 'alta.html':'Alta médica', 'almoxarifado.html':'Almoxarifado'
   };
   const bar = document.createElement('header');
   bar.className = 'hospital-topbar';
@@ -32,5 +32,10 @@
   const back = document.createElement('a'); back.className = 'hospital-back';
   back.href = backTargets[file] || 'index.html'; back.setAttribute('aria-label','Voltar ao painel anterior');
   back.textContent = '← Voltar';
-  bar.append(brand, back); document.body.prepend(bar);
+  const stock = document.createElement('a');
+  stock.className = 'hospital-stock-link';
+  stock.href = 'almoxarifado.html';
+  stock.textContent = '▦ Almoxarifado';
+  stock.setAttribute('aria-label', 'Abrir almoxarifado');
+  bar.append(brand, stock, back); document.body.prepend(bar);
 })();

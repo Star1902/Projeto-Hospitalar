@@ -16,6 +16,7 @@
   <label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" placeholder="Digite sua senha">
   <button type="button" onclick="login()">Entrar no sistema</button>
   <div id="mensagem-erro"></div>
+  <a class="stock-entry-link" href="almoxarifado.html">▦ Acessar módulo de almoxarifado</a>
 </main>
 
 <script>
@@ -59,5 +60,9 @@ function login() {
   });
 }
 </script>
+<style>
+.stock-entry-link{display:flex;justify-content:center;margin-top:20px;padding:11px;border:1px solid #d7e6eb;border-radius:11px;background:#f3f9fa;color:#176b87;text-decoration:none;font-size:12px;font-weight:800;transition:.2s}
+.stock-entry-link:hover{background:#e7f3f5;border-color:#a9d2d9}
+</style>
 </body>
 </html>
