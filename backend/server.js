@@ -9,12 +9,16 @@ const app = express();
 
 app.disable("x-powered-by");
 app.use(express.json({ limit: "100kb" }));
+
 app.use((req, res, next) => {
-  if (req.path.startsWith("/")) res.setHeader("Cache-Control", "no-store");
+  res.setHeader("Cache-Control", "no-store");
   next();
 });
 
-// CONFIGURAÇÃO DOS CAMINHOS
+// ======================================
+// CAMINHOS
+// ======================================
+
 let frontendPath = path.join(__dirname, "../frontend");
 
 if (!fs.existsSync(frontendPath)) {
@@ -23,7 +27,10 @@ if (!fs.existsSync(frontendPath)) {
     : path.join(__dirname, "../");
 }
 
+// ======================================
 // BANCO DE DADOS
+// ======================================
+
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "data");
 const DB_FILE = path.join(DATA_DIR, "db.json");
 const SEED_DB_FILE = path.join(__dirname, "db.json");
@@ -96,7 +103,27 @@ function nextId(items) {
 const db = readDB();
 
 // ======================================
-// AUTENTICAÇÃO E CONTROLE DE ACESSO
+// CADASTRO AUTOMÁTICO DO ADMIN
+// ======================================
+
+const adminExiste = db.usuarios.some(
+  u => String(u.usuario || "").trim().toLowerCase() === "admin"
+);
+
+if (!adminExiste) {
+  db.usuarios.push({
+    usuario: "admin",
+    senha: "123",
+    tipo: "admin"
+  });
+
+  writeDB();
+
+  console.log("Administrador cadastrado automaticamente.");
+}
+
+// ======================================
+// AUTENTICAÇÃO
 // ======================================
 
 const tokens = new Map();
@@ -105,8 +132,36 @@ function gerarToken() {
   return crypto.randomBytes(32).toString("hex");
 }
 
+function lerCookie(req, nome) {
+  const cookies = req.headers.cookie || "";
+
+  const cookie = cookies.split(";").map(item => item.trim())
+    .find(item => item.startsWith(nome + "="));
+
+  return cookie ? cookie.substring(nome.length + 1) : null;
+}
+
+function definirCookie(res, token) {
+  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
+
+  res.setHeader(
+    "Set-Cookie",
+    `sentinela_token=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=28800${secure}`
+  );
+}
+
+function apagarCookie(res) {
+  const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
+
+  res.setHeader(
+    "Set-Cookie",
+    `sentinela_token=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0${secure}`
+  );
+}
+
 function autenticar(req, res, next) {
-  const token = req.headers.authorization?.replace("Bearer ", "");
+  const token = lerCookie(req, "sentinela_token") ||
+    req.headers.authorization?.replace(/^Bearer\s+/i, "");
 
   if (!token || !tokens.has(token)) {
     return res.status(401).json({
@@ -115,11 +170,13 @@ function autenticar(req, res, next) {
   }
 
   req.usuario = tokens.get(token);
+  req.token = token;
+
   next();
 }
 
 function somenteAdmin(req, res, next) {
-  const tipo = String(req.usuario.tipo || "").toLowerCase();
+  const tipo = String(req.usuario?.tipo || "").toLowerCase();
 
   if (!["admin", "administrador"].includes(tipo)) {
     return res.status(403).json({
@@ -135,7 +192,8 @@ function somenteAdmin(req, res, next) {
 // ======================================
 
 app.post("/login", (req, res) => {
-  const { usuario, senha } = req.body;
+  const usuario = String(req.body.usuario || "").trim();
+  const senha = String(req.body.senha || "");
 
   if (!usuario || !senha) {
     return res.status(400).json({
@@ -144,7 +202,8 @@ app.post("/login", (req, res) => {
   }
 
   const user = db.usuarios.find(u =>
-    u.usuario === usuario && u.senha === senha
+    String(u.usuario || "").trim().toLowerCase() === usuario.toLowerCase() &&
+    String(u.senha) === senha
   );
 
   if (!user) {
@@ -160,19 +219,23 @@ app.post("/login", (req, res) => {
     tipo: user.tipo
   });
 
+  definirCookie(res, token);
+
   const tipo = String(user.tipo || "").toLowerCase();
 
   res.json({
     usuario: user.usuario,
     tipo: user.tipo,
-    token,
     redirecionamento: ["admin", "administrador"].includes(tipo)
       ? "admin.html"
       : null
   });
 });
 
+// ======================================
 // VERIFICAR LOGIN
+// ======================================
+
 app.get("/verificar-login", autenticar, (req, res) => {
   res.json({
     autenticado: true,
@@ -181,18 +244,29 @@ app.get("/verificar-login", autenticar, (req, res) => {
   });
 });
 
+// ======================================
 // LOGOUT
-app.post("/logout", (req, res) => {
-  const token = req.headers.authorization?.replace("Bearer ", "");
+// ======================================
 
-  if (token) tokens.delete(token);
+app.post("/logout", (req, res) => {
+  const token = lerCookie(req, "sentinela_token") ||
+    req.headers.authorization?.replace(/^Bearer\s+/i, "");
+
+  if (token) {
+    tokens.delete(token);
+  }
+
+  apagarCookie(res);
 
   res.json({
     mensagem: "Logout realizado com sucesso."
   });
 });
 
+// ======================================
 // PROTEÇÃO DO ADMINISTRADOR
+// ======================================
+
 app.get("/admin/acesso", autenticar, somenteAdmin, (req, res) => {
   res.json({ autorizado: true });
 });
@@ -201,7 +275,10 @@ app.get("/admin.html", autenticar, somenteAdmin, (req, res) => {
   res.sendFile(path.join(frontendPath, "admin.html"));
 });
 
-// PÁGINA INICIAL E ARQUIVOS ESTÁTICOS
+// ======================================
+// PÁGINA INICIAL
+// ======================================
+
 app.get("/", (req, res) => {
   const indexPath = path.join(frontendPath, "index.html");
 
@@ -212,6 +289,7 @@ app.get("/", (req, res) => {
   }
 });
 
+// Arquivos estáticos ficam depois da rota protegida.
 app.use(express.static(frontendPath));
 
 // ======================================
@@ -317,6 +395,8 @@ app.post("/triagem", (req, res) => {
 
     res.json(triagem);
   } catch (error) {
+    console.error("Erro na triagem:", error);
+
     res.status(500).json({
       erro: "Erro ao processar triagem."
     });
@@ -371,7 +451,10 @@ app.get("/tv/chamada", (req, res) => {
   });
 });
 
+// ======================================
 // MEDICAÇÕES
+// ======================================
+
 app.get("/lista-medicacoes", (req, res) => {
   res.json([
     "Dipirona",
@@ -458,7 +541,9 @@ app.post("/estoque", (req, res) => {
   const responsavel = String(req.body.responsavel || "Almoxarifado").trim().slice(0, 100);
 
   if (!nome) {
-    return res.status(400).json({ erro: "Informe o nome do item." });
+    return res.status(400).json({
+      erro: "Informe o nome do item."
+    });
   }
 
   if (!Number.isSafeInteger(quantidade) || quantidade <= 0) {
@@ -527,7 +612,9 @@ app.patch("/estoque/:id", (req, res) => {
   const item = db.estoque.find(m => Number(m.id) === id);
 
   if (!item) {
-    return res.status(404).json({ erro: "Item não encontrado." });
+    return res.status(404).json({
+      erro: "Item não encontrado."
+    });
   }
 
   const novoTotal = Number(item.quantidade || 0) + ajuste;
@@ -567,7 +654,9 @@ app.put("/estoque/:id", (req, res) => {
   const item = db.estoque.find(m => Number(m.id) === id);
 
   if (!item) {
-    return res.status(404).json({ erro: "Item não encontrado." });
+    return res.status(404).json({
+      erro: "Item não encontrado."
+    });
   }
 
   const nome = String(req.body.nome || "").trim().slice(0, 140);
@@ -609,7 +698,9 @@ app.delete("/estoque/:id", (req, res) => {
   const index = db.estoque.findIndex(m => Number(m.id) === id);
 
   if (index < 0) {
-    return res.status(404).json({ erro: "Item não encontrado." });
+    return res.status(404).json({
+      erro: "Item não encontrado."
+    });
   }
 
   const [removido] = db.estoque.splice(index, 1);
@@ -792,7 +883,7 @@ const PORT = process.env.PORT || 3000;
 ensureDB();
 
 app.listen(PORT, "0.0.0.0", () => {
-  console.log(
-    `Hospital Sentinela rodando na porta ${PORT}; dados em ${DB_FILE}`
-  );
+  console.log("Hospital Sentinela rodando na porta:", PORT);
+  console.log("Banco utilizado:", DB_FILE);
+  console.log("Frontend utilizado:", frontendPath);
 });
