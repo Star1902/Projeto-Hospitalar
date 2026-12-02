@@ -6,9 +6,8 @@
 
 <title>Painel Médico</title>
 
-<link rel="stylesheet" href="./css/medico.css">
-
 <link rel="stylesheet" href="/css/hospital-premium.css">
+<link rel="stylesheet" href="./css/medico.css">
 </head>
 
 <body>
@@ -17,13 +16,22 @@
 
   <div class="topo-painel">
 
-    <h2>🩺 Painel Médico</h2>
+    <div class="medico-heading">
+      <span class="medico-eyebrow">CENTRAL DE ATENDIMENTO CLÍNICO</span>
+      <h2><span class="medico-heading-icon">✚</span> Painel Médico</h2>
+      <p>Gerencie a fila, acompanhe os pacientes e registre os atendimentos.</p>
+    </div>
 
-    <button
-      class="btn-tv-header"
-      onclick="window.open('tv.html','_blank')">
-      📺 Abrir Tela da TV
-    </button>
+    <div class="medico-header-actions">
+      <a class="btn-almoxarifado-medico" href="almoxarifado.html">
+        <span class="action-icon">▦</span>
+        <span><strong>Almoxarifado</strong><small>Materiais e estoque</small></span>
+        <span class="action-arrow">↗</span>
+      </a>
+      <button class="btn-tv-header" onclick="window.open('tv.html','_blank')">
+        <span aria-hidden="true">▣</span> Abrir painel da TV
+      </button>
+    </div>
 
   </div>
 

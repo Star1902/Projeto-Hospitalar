@@ -52,3 +52,6 @@ No Render, o arquivo `render.yaml` configura `DATA_DIR=/var/data` e monta um dis
 - O projeto é um protótipo acadêmico. Não use para gerir medicamentos, dados pessoais ou decisões de atendimento de pacientes reais sem auditoria de segurança, controle de acesso por função, trilhas de auditoria e validação clínica/regulatória.
 - As contas de demonstração existentes no banco original usam credenciais simples. Troque-as e implemente hashing de senhas e sessões seguras antes de qualquer uso real.
 - O módulo de almoxarifado está integrado ao mesmo backend Express e ao mesmo banco persistente dos demais módulos.
+
+## Ajuste de navegação e painel médico
+O acesso ao Almoxarifado foi removido da tela de login e do cabeçalho global. Ele fica disponível como atalho visual dentro do Painel Médico, ao lado do acesso ao painel da TV. O layout médico recebeu refinamento responsivo.
