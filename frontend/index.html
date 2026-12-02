@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -5,25 +6,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hospital Sentinela | Acesso ao sistema</title>
 <link rel="stylesheet" href="/css/index.css">
-
 <link rel="stylesheet" href="/css/hospital-premium.css">
 </head>
 <body>
+
 <main class="container">
   <h2>Hospital Sentinela</h2>
-  <p style="text-align:center;color:#647789;margin-top:-16px;margin-bottom:24px">Acesso ao sistema hospitalar</p>
-  <label for="usuario">Usuário</label><input id="usuario" autocomplete="username" placeholder="Digite seu usuário">
-  <label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" placeholder="Digite sua senha">
+  <p style="text-align:center;color:#647789;margin-top:-16px;margin-bottom:24px">
+    Acesso ao sistema hospitalar
+  </p>
+
+  <label for="usuario">Usuário</label>
+  <input id="usuario" autocomplete="username" placeholder="Digite seu usuário">
+
+  <label for="senha">Senha</label>
+  <input id="senha" type="password" autocomplete="current-password" placeholder="Digite sua senha">
+
   <button type="button" onclick="login()">Entrar no sistema</button>
   <div id="mensagem-erro"></div>
 </main>
 
 <script>
-document.addEventListener("keydown", event => { if (event.key === "Enter") login(); });
-function login() {
+document.addEventListener("keydown", event => {
+  if (event.key === "Enter") login();
+});
+
+async function login() {
   const usuarioInput = document.getElementById("usuario").value.trim();
   const senhaInput = document.getElementById("senha").value.trim();
   const msgErro = document.getElementById("mensagem-erro");
+
+  msgErro.style.display = "none";
+  msgErro.textContent = "";
 
   if (!usuarioInput || !senhaInput) {
     msgErro.textContent = "Preencha usuário e senha.";
@@ -31,32 +45,46 @@ function login() {
     return;
   }
 
-  fetch("/login", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      usuario: usuarioInput,
-      senha: senhaInput
-    })
-  })
-  .then(async response => {
+  try {
+    const response = await fetch("/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({
+        usuario: usuarioInput,
+        senha: senhaInput
+      })
+    });
+
+    const data = await response.json();
+
     if (!response.ok) {
-      const err = await response.json();
-      throw new Error(err.erro || "Usuário ou senha incorretos.");
+      throw new Error(data.erro || "Usuário ou senha incorretos.");
     }
-    return response.json();
-  })
-  .then(data => {
-    // Redireciona de acordo com o tipo do usuário retornado
-    if (data.tipo === "triagem") location.href = "triagem.html";
-    else if (data.tipo === "medico") location.href = "medico.html";
-    else if (data.tipo === "atendimento") location.href = "atendimento.html";
-    else location.href = "atendimento.html";
-  })
-  .catch(err => {
+
+    const tipo = String(data.tipo || "").trim().toLowerCase();
+
+    // Redirecionamento por perfil
+    if (tipo === "admin" || tipo === "administrador") {
+      window.location.href = "/admin.html";
+    }
+    else if (tipo === "triagem") {
+      window.location.href = "/triagem.html";
+    }
+    else if (tipo === "medico") {
+      window.location.href = "/medico.html";
+    }
+    else if (tipo === "atendimento") {
+      window.location.href = "/atendimento.html";
+    }
+    else {
+      throw new Error("Tipo de usuário não reconhecido.");
+    }
+
+  } catch (err) {
     msgErro.textContent = err.message;
     msgErro.style.display = "block";
-  });
+  }
 }
 </script>
 
