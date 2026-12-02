@@ -33,3 +33,8 @@
   "estoque": [],
   "estoque_historico": []
 }
+{
+  "usuario": "admin",
+  "senha": "123",
+  "tipo": "admin"
+}
