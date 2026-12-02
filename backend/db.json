@@ -1,3 +1,4 @@
+
 {
   "usuarios": [
     {
@@ -14,6 +15,11 @@
       "usuario": "atendimento",
       "senha": "123",
       "tipo": "atendimento"
+    },
+    {
+      "usuario": "admin",
+      "senha": "123",
+      "tipo": "admin"
     }
   ],
   "pacientes": [
@@ -32,9 +38,4 @@
   "tv_historico": [],
   "estoque": [],
   "estoque_historico": []
-}
-{
-  "usuario": "admin",
-  "senha": "123",
-  "tipo": "admin"
 }
