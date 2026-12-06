@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hospital Sentinela | Administração</title>
 
-<link rel="stylesheet" href="/css/hospital-premium.css">
-<link rel="stylesheet" href="/css/redesign.css?v=2">
-<link rel="stylesheet" href="/css/admin-desktop.css?v=2">
+  <link rel="stylesheet" href="/css/hospital-premium.css">
+  <link rel="stylesheet" href="/css/redesign.css?v=2">
+  <link rel="stylesheet" href="/css/admin-desktop.css?v=3">
 </head>
 
 <body class="admin-page">
@@ -24,9 +24,12 @@
 
     <div class="navbar-actions">
       <span class="admin-status">Administrador</span>
-      <button class="btn-action" type="button" onclick="location.href='/atendimento.html'">
+
+      <button class="btn-action" type="button"
+        onclick="location.href='/atendimento.html'">
         Voltar ao sistema
       </button>
+
       <button class="btn-action" type="button" onclick="sair()">
         Sair
       </button>
@@ -86,6 +89,7 @@
 
     <!-- ACESSO RÁPIDO -->
     <section class="quick-access-panel">
+
       <div class="section-heading">
         <div>
           <h2>Acesso rápido</h2>
@@ -94,6 +98,7 @@
       </div>
 
       <div class="quick-access-grid">
+
         <a href="/atendimento.html" class="sector-chip">
           <span>🏥</span>
           Atendimento
@@ -123,13 +128,16 @@
           <span>📺</span>
           Painel de TV
         </a>
+
       </div>
     </section>
 
     <!-- USUÁRIOS -->
     <section class="dashboard-grid">
 
+      <!-- CADASTRO -->
       <article class="card">
+
         <div class="card-header">
           <div>
             <h2>Cadastrar usuário</h2>
@@ -219,6 +227,7 @@
 
       <!-- LISTA DE USUÁRIOS -->
       <article class="card">
+
         <div class="card-header">
           <div>
             <h2>Usuários cadastrados</h2>
@@ -227,6 +236,7 @@
         </div>
 
         <div class="list-toolbar">
+
           <input
             type="search"
             class="search-input"
@@ -234,10 +244,14 @@
             placeholder="Pesquisar usuário..."
           >
 
-          <span class="count-badge" id="totalUsuarios">0 usuários</span>
+          <span class="count-badge" id="totalUsuarios">
+            0 usuários
+          </span>
+
         </div>
 
         <div class="table-responsive">
+
           <table class="users-table">
             <thead>
               <tr>
@@ -249,6 +263,7 @@
 
             <tbody id="tabelaUsuarios"></tbody>
           </table>
+
         </div>
 
         <div class="empty-state" id="estadoVazio" hidden>
@@ -256,6 +271,7 @@
           <h3>Nenhum usuário encontrado</h3>
           <p>Os usuários cadastrados aparecerão aqui.</p>
         </div>
+
       </article>
 
     </section>
@@ -272,7 +288,9 @@
 
       <div class="stock-grid">
 
+        <!-- FORMULÁRIO DE ESTOQUE -->
         <div class="stock-form-area">
+
           <h3>Adicionar item ao estoque</h3>
 
           <form id="formEstoque">
@@ -313,6 +331,7 @@
 
             <div class="form-group">
               <label for="emCategoria">Categoria</label>
+
               <select class="form-control" id="emCategoria" required>
                 <option value="">Selecione</option>
                 <option value="Medicamentos">Medicamentos</option>
@@ -330,9 +349,12 @@
           </form>
         </div>
 
+        <!-- LISTA DE ESTOQUE -->
         <div class="stock-list-area">
+
           <div class="stock-list-heading">
             <h3>Itens disponíveis</h3>
+
             <button
               type="button"
               class="btn-action"
@@ -343,6 +365,7 @@
           </div>
 
           <div class="table-responsive">
+
             <table class="users-table">
               <thead>
                 <tr>
@@ -355,6 +378,7 @@
 
               <tbody id="tabelaEstoqueAdmin"></tbody>
             </table>
+
           </div>
         </div>
 
@@ -363,8 +387,10 @@
 
   </main>
 
+  <!-- NOTIFICAÇÕES -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- SCRIPTS DO SISTEMA -->
   <script src="/js/hospital-auth.js"></script>
   <script src="/js/hospital-navigation.js"></script>
 
@@ -408,7 +434,11 @@
       const dados = await resposta.json().catch(() => ({}));
 
       if (!resposta.ok) {
-        throw new Error(dados.erro || dados.mensagem || "Erro na solicitação.");
+        throw new Error(
+          dados.erro ||
+          dados.mensagem ||
+          "Erro na solicitação."
+        );
       }
 
       return dados;
@@ -416,10 +446,13 @@
 
     function mostrarToast(mensagem) {
       const toast = document.getElementById("toast");
+
       toast.textContent = mensagem;
       toast.classList.add("show");
 
-      setTimeout(() => toast.classList.remove("show"), 3500);
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3500);
     }
 
     function alternarSenha() {
@@ -427,29 +460,55 @@
       const botao = document.querySelector(".btn-toggle-pass");
 
       campo.type = campo.type === "password" ? "text" : "password";
-      botao.textContent = campo.type === "password" ? "Mostrar" : "Ocultar";
+
+      botao.textContent =
+        campo.type === "password" ? "Mostrar" : "Ocultar";
     }
 
     document.getElementById("tipo").addEventListener("change", function () {
       const setor = SETORES[this.value];
+
       document.getElementById("previewSetor").textContent =
-        setor ? "Acesso selecionado: " + setor : "Selecione um setor para visualizar o tipo de acesso.";
+        setor
+          ? "Acesso selecionado: " + setor
+          : "Selecione um setor para visualizar o tipo de acesso.";
     });
+
+    // =====================================
+    // CARREGAR USUÁRIOS
+    // =====================================
 
     async function carregarUsuarios() {
       try {
         const dados = await requisicao("/usuarios");
-        usuariosAtuais = Array.isArray(dados) ? dados : (dados.usuarios || []);
+
+        usuariosAtuais = Array.isArray(dados)
+          ? dados
+          : (dados.usuarios || []);
+
         renderizarUsuarios();
-        document.getElementById("metricUsuarios").textContent = usuariosAtuais.length;
+
+        document.getElementById("metricUsuarios").textContent =
+          usuariosAtuais.length;
+
       } catch (erro) {
-        mostrarToast("Não foi possível carregar os usuários: " + erro.message);
+        mostrarToast(
+          "Não foi possível carregar os usuários: " + erro.message
+        );
       }
     }
 
+    // =====================================
+    // RENDERIZAR USUÁRIOS
+    // =====================================
+
     function renderizarUsuarios() {
       const tabela = document.getElementById("tabelaUsuarios");
-      const busca = document.getElementById("buscaUsuario").value.toLowerCase();
+
+      const busca = document
+        .getElementById("buscaUsuario")
+        .value
+        .toLowerCase();
 
       const filtrados = usuariosAtuais.filter(u => {
         return (u.nome || "").toLowerCase().includes(busca) ||
@@ -460,12 +519,15 @@
       tabela.innerHTML = "";
 
       document.getElementById("totalUsuarios").textContent =
-        filtrados.length + (filtrados.length === 1 ? " usuário" : " usuários");
+        filtrados.length +
+        (filtrados.length === 1 ? " usuário" : " usuários");
 
-      document.getElementById("estadoVazio").hidden = filtrados.length > 0;
+      document.getElementById("estadoVazio").hidden =
+        filtrados.length > 0;
 
       filtrados.forEach(u => {
         const tr = document.createElement("tr");
+
         const nome = u.nome || u.usuario || "Usuário";
         const login = u.usuario || "";
         const setor = SETORES[u.tipo] || u.tipo || "Não informado";
@@ -473,27 +535,50 @@
         tr.innerHTML = `
           <td>
             <div class="user-profile">
-              <div class="user-avatar">${nome.charAt(0).toUpperCase()}</div>
+              <div class="user-avatar">
+                ${nome.charAt(0).toUpperCase()}
+              </div>
+
               <div>
-                <div class="user-name">${escaparHTML(nome)}</div>
-                <div class="user-handle">@${escaparHTML(login)}</div>
+                <div class="user-name">
+                  ${escaparHTML(nome)}
+                </div>
+
+                <div class="user-handle">
+                  @${escaparHTML(login)}
+                </div>
               </div>
             </div>
           </td>
-          <td><span class="badge-sector">${escaparHTML(setor)}</span></td>
+
+          <td>
+            <span class="badge-sector">
+              ${escaparHTML(setor)}
+            </span>
+          </td>
+
           <td class="actions-cell">
-            <button class="btn-action btn-delete"
+            <button
+              class="btn-action btn-delete"
               type="button"
-              data-login="${escaparHTML(login)}">
+              data-login="${escaparHTML(login)}"
+            >
               Excluir
             </button>
           </td>
         `;
 
-        tr.querySelector("button").addEventListener("click", () => excluirUsuario(login));
+        tr.querySelector("button").addEventListener("click", () => {
+          excluirUsuario(login);
+        });
+
         tabela.appendChild(tr);
       });
     }
+
+    // =====================================
+    // PROTEÇÃO DE HTML
+    // =====================================
 
     function escaparHTML(valor) {
       return String(valor).replace(/[&<>"']/g, caractere => ({
@@ -505,70 +590,110 @@
       })[caractere]);
     }
 
-    document.getElementById("buscaUsuario").addEventListener("input", renderizarUsuarios);
+    document
+      .getElementById("buscaUsuario")
+      .addEventListener("input", renderizarUsuarios);
 
-    document.getElementById("formUsuario").addEventListener("submit", async function (evento) {
-      evento.preventDefault();
+    // =====================================
+    // CADASTRAR USUÁRIO
+    // =====================================
 
-      const botao = document.getElementById("btnSalvar");
-      botao.disabled = true;
+    document
+      .getElementById("formUsuario")
+      .addEventListener("submit", async function (evento) {
 
-      try {
-        const usuario = {
-          nome: document.getElementById("nome").value.trim(),
-          usuario: document.getElementById("usuario").value.trim(),
-          senha: document.getElementById("senha").value,
-          tipo: document.getElementById("tipo").value
-        };
+        evento.preventDefault();
 
-        await requisicao("/usuarios", {
-          method: "POST",
-          body: JSON.stringify(usuario)
-        });
+        const botao = document.getElementById("btnSalvar");
 
-        this.reset();
-        document.getElementById("previewSetor").textContent =
-          "Selecione um setor para visualizar o tipo de acesso.";
+        botao.disabled = true;
 
-        mostrarToast("Usuário cadastrado com sucesso!");
-        await carregarUsuarios();
+        try {
+          const usuario = {
+            nome: document.getElementById("nome").value.trim(),
+            usuario: document.getElementById("usuario").value.trim(),
+            senha: document.getElementById("senha").value,
+            tipo: document.getElementById("tipo").value
+          };
 
-      } catch (erro) {
-        mostrarToast(erro.message);
-      } finally {
-        botao.disabled = false;
-      }
-    });
+          await requisicao("/usuarios", {
+            method: "POST",
+            body: JSON.stringify(usuario)
+          });
+
+          this.reset();
+
+          document.getElementById("previewSetor").textContent =
+            "Selecione um setor para visualizar o tipo de acesso.";
+
+          mostrarToast("Usuário cadastrado com sucesso!");
+
+          await carregarUsuarios();
+
+        } catch (erro) {
+          mostrarToast(erro.message);
+
+        } finally {
+          botao.disabled = false;
+        }
+      });
+
+    // =====================================
+    // EXCLUIR USUÁRIO
+    // =====================================
 
     async function excluirUsuario(login) {
-      if (!confirm("Deseja realmente excluir este usuário?")) return;
+      if (!confirm("Deseja realmente excluir este usuário?")) {
+        return;
+      }
 
       try {
-        await requisicao("/usuarios/" + encodeURIComponent(login), {
-          method: "DELETE"
-        });
+        await requisicao(
+          "/usuarios/" + encodeURIComponent(login),
+          {
+            method: "DELETE"
+          }
+        );
 
         mostrarToast("Usuário excluído com sucesso!");
+
         await carregarUsuarios();
 
       } catch (erro) {
-        mostrarToast("Não foi possível excluir: " + erro.message);
+        mostrarToast(
+          "Não foi possível excluir: " + erro.message
+        );
       }
     }
+
+    // =====================================
+    // CARREGAR ESTOQUE
+    // =====================================
 
     async function carregarEstoqueAdmin() {
       try {
         const dados = await requisicao("/estoque");
-        estoqueAtual = Array.isArray(dados) ? dados : (dados.estoque || []);
+
+        estoqueAtual = Array.isArray(dados)
+          ? dados
+          : (dados.estoque || []);
+
         renderizarEstoque();
 
       } catch (erro) {
-        mostrarToast("Não foi possível carregar o estoque: " + erro.message);
+        mostrarToast(
+          "Não foi possível carregar o estoque: " + erro.message
+        );
       }
     }
 
+    // =====================================
+    // RENDERIZAR ESTOQUE
+    // =====================================
+
     function renderizarEstoque() {
       const tabela = document.getElementById("tabelaEstoqueAdmin");
+
       tabela.innerHTML = "";
 
       let total = 0;
@@ -576,24 +701,54 @@
 
       estoqueAtual.forEach(item => {
         const quantidade = Number(item.quantidade || 0);
+
         total += quantidade;
 
-        if (quantidade <= 5) baixo++;
+        if (quantidade <= 5) {
+          baixo++;
+        }
 
         const tr = document.createElement("tr");
 
         tr.innerHTML = `
-          <td><strong>${escaparHTML(item.nome || "Item")}</strong></td>
-          <td>${quantidade} ${escaparHTML(item.unidade || "")}</td>
-          <td>${escaparHTML(item.categoria || "Outros")}</td>
+          <td>
+            <strong>
+              ${escaparHTML(item.nome || "Item")}
+            </strong>
+          </td>
+
+          <td>
+            ${quantidade} ${escaparHTML(item.unidade || "")}
+          </td>
+
+          <td>
+            ${escaparHTML(item.categoria || "Outros")}
+          </td>
+
           <td class="actions-cell">
-            <button type="button" class="btn-action btn-replenish">Repor</button>
-            <button type="button" class="btn-action btn-delete">Excluir</button>
+            <button
+              type="button"
+              class="btn-action btn-replenish"
+            >
+              Repor
+            </button>
+
+            <button
+              type="button"
+              class="btn-action btn-delete"
+            >
+              Excluir
+            </button>
           </td>
         `;
 
-        tr.querySelector(".btn-replenish").addEventListener("click", () => reporEstoque(item));
-        tr.querySelector(".btn-delete").addEventListener("click", () => removerMedicamento(item));
+        tr.querySelector(".btn-replenish").addEventListener("click", () => {
+          reporEstoque(item);
+        });
+
+        tr.querySelector(".btn-delete").addEventListener("click", () => {
+          removerMedicamento(item);
+        });
 
         tabela.appendChild(tr);
       });
@@ -602,34 +757,51 @@
       document.getElementById("metricBaixo").textContent = baixo;
     }
 
-    document.getElementById("formEstoque").addEventListener("submit", async function (evento) {
-      evento.preventDefault();
+    // =====================================
+    // ADICIONAR ITEM AO ESTOQUE
+    // =====================================
 
-      const item = {
-        nome: document.getElementById("emNome").value.trim(),
-        quantidade: Number(document.getElementById("emQtd").value),
-        unidade: document.getElementById("emUnidade").value.trim(),
-        categoria: document.getElementById("emCategoria").value,
-        responsavel: "Administrador"
-      };
+    document
+      .getElementById("formEstoque")
+      .addEventListener("submit", async function (evento) {
 
-      try {
-        await requisicao("/estoque", {
-          method: "POST",
-          body: JSON.stringify(item)
-        });
+        evento.preventDefault();
 
-        this.reset();
-        mostrarToast("Item adicionado ao estoque!");
-        await carregarEstoqueAdmin();
+        const item = {
+          nome: document.getElementById("emNome").value.trim(),
+          quantidade: Number(document.getElementById("emQtd").value),
+          unidade: document.getElementById("emUnidade").value.trim(),
+          categoria: document.getElementById("emCategoria").value,
+          responsavel: "Administrador"
+        };
 
-      } catch (erro) {
-        mostrarToast("Erro ao adicionar item: " + erro.message);
-      }
-    });
+        try {
+          await requisicao("/estoque", {
+            method: "POST",
+            body: JSON.stringify(item)
+          });
+
+          this.reset();
+
+          mostrarToast("Item adicionado ao estoque!");
+
+          await carregarEstoqueAdmin();
+
+        } catch (erro) {
+          mostrarToast(
+            "Erro ao adicionar item: " + erro.message
+          );
+        }
+      });
+
+    // =====================================
+    // REPOR ESTOQUE
+    // =====================================
 
     async function reporEstoque(item) {
-      const valor = prompt("Quantas unidades deseja adicionar?");
+      const valor = prompt(
+        "Quantas unidades deseja adicionar?"
+      );
 
       if (valor === null) return;
 
@@ -641,49 +813,83 @@
       }
 
       try {
-        await requisicao("/estoque/" + encodeURIComponent(item.id), {
-          method: "PATCH",
-          body: JSON.stringify({
-            quantidade: Number(item.quantidade || 0) + quantidade
-          })
-        });
+        await requisicao(
+          "/estoque/" + encodeURIComponent(item.id),
+          {
+            method: "PATCH",
+            body: JSON.stringify({
+              quantidade: Number(item.quantidade || 0) + quantidade
+            })
+          }
+        );
 
         mostrarToast("Estoque atualizado!");
+
         await carregarEstoqueAdmin();
 
       } catch (erro) {
-        mostrarToast("Erro ao repor estoque: " + erro.message);
+        mostrarToast(
+          "Erro ao repor estoque: " + erro.message
+        );
       }
     }
+
+    // =====================================
+    // REMOVER ITEM DO ESTOQUE
+    // =====================================
 
     async function removerMedicamento(item) {
-      if (!confirm("Deseja excluir este item do estoque?")) return;
+      if (!confirm("Deseja excluir este item do estoque?")) {
+        return;
+      }
 
       try {
-        await requisicao("/estoque/" + encodeURIComponent(item.id), {
-          method: "DELETE"
-        });
+        await requisicao(
+          "/estoque/" + encodeURIComponent(item.id),
+          {
+            method: "DELETE"
+          }
+        );
 
         mostrarToast("Item removido!");
+
         await carregarEstoqueAdmin();
 
       } catch (erro) {
-        mostrarToast("Erro ao remover item: " + erro.message);
+        mostrarToast(
+          "Erro ao remover item: " + erro.message
+        );
       }
     }
+
+    // =====================================
+    // INDICADORES
+    // =====================================
 
     async function carregarIndicadores() {
       try {
         const dados = await requisicao("/admin/indicadores");
 
-        document.getElementById("metricPacientes").textContent = dados.pacientes ?? 0;
-        document.getElementById("metricTriagens").textContent = dados.triagens ?? 0;
-        document.getElementById("metricConsultas").textContent = dados.consultas ?? 0;
+        document.getElementById("metricPacientes").textContent =
+          dados.pacientes ?? 0;
+
+        document.getElementById("metricTriagens").textContent =
+          dados.triagens ?? 0;
+
+        document.getElementById("metricConsultas").textContent =
+          dados.consultas ?? 0;
 
       } catch (erro) {
-        console.warn("Indicadores não disponíveis:", erro.message);
+        console.warn(
+          "Indicadores não disponíveis:",
+          erro.message
+        );
       }
     }
+
+    // =====================================
+    // SAIR DO PAINEL
+    // =====================================
 
     async function sair() {
       try {
@@ -694,12 +900,18 @@
             Authorization: "Bearer " + tokenAtual()
           }
         });
+
       } finally {
         localStorage.removeItem("sentinela_token");
         localStorage.removeItem("token");
+
         location.href = "/index.html";
       }
     }
+
+    // =====================================
+    // INICIALIZAR PAINEL
+    // =====================================
 
     async function iniciarPainel() {
       await Promise.all([
@@ -709,10 +921,18 @@
       ]);
     }
 
+    // =====================================
+    // VERIFICAR SESSÃO E INICIAR
+    // =====================================
+
     document.addEventListener("DOMContentLoaded", async () => {
+
       try {
         if (typeof window.hospitalVerificarSessao === "function") {
-          const autorizado = await window.hospitalVerificarSessao();
+
+          const autorizado =
+            await window.hospitalVerificarSessao();
+
           if (autorizado === false) return;
         }
 
@@ -720,9 +940,14 @@
 
       } catch (erro) {
         console.error("Erro ao iniciar painel:", erro);
-        mostrarToast("Não foi possível verificar o acesso administrativo.");
+
+        mostrarToast(
+          "Não foi possível verificar o acesso administrativo."
+        );
       }
+
     });
+
   </script>
 
 </body>
