@@ -325,3 +325,144 @@
   .admin-page .card-header { padding: 17px !important; }
   .admin-page .users-table { min-width: 620px; }
 }
+
+
+/* =========================================================
+   MODO DESKTOP — PAINEL ADMINISTRATIVO
+   Mantém a composição de computador mesmo em janelas estreitas.
+   Os botões do cabeçalho não são ocultados nem comprimidos.
+   ========================================================= */
+.admin-page {
+  min-width: 1120px !important;
+  overflow-x: auto !important;
+}
+.admin-page > .navbar {
+  min-width: 1120px !important;
+  min-height: 82px !important;
+  padding: 14px 34px !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+}
+.admin-page .nav-brand {
+  flex: 0 0 auto !important;
+  min-width: 300px !important;
+}
+.admin-page .nav-actions {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 9px !important;
+}
+.admin-page .btn-nav {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  white-space: nowrap !important;
+  min-height: 40px !important;
+  padding: 10px 14px !important;
+  font-size: 13px !important;
+}
+.admin-page > .container {
+  width: min(100% - 64px, 1600px) !important;
+  min-width: 1056px !important;
+  margin: 28px auto 48px !important;
+}
+.admin-page .hs-admin-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+.admin-page .dashboard-grid,
+.admin-page .stock-grid {
+  grid-template-columns: minmax(320px, .78fr) minmax(0, 1.65fr) !important;
+  gap: 22px !important;
+}
+.admin-page .sector-chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+}
+.admin-page .sector-chip {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+}
+.admin-page .list-toolbar {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+}
+.admin-page .list-toolbar .search-input {
+  min-width: 190px !important;
+  width: auto !important;
+}
+.admin-page .table-responsive {
+  width: 100% !important;
+  overflow-x: auto !important;
+}
+.admin-page .users-table {
+  min-width: 680px !important;
+}
+.admin-page .users-table th,
+.admin-page .users-table td {
+  white-space: nowrap !important;
+}
+.admin-page .users-table td:first-child {
+  white-space: normal !important;
+}
+
+/* Desativa os empilhamentos criados para celular: preserva layout desktop. */
+@media (max-width: 1000px) {
+  .admin-page > .navbar {
+    flex-wrap: nowrap !important;
+    padding: 14px 24px !important;
+  }
+  .admin-page .nav-brand { width: auto !important; }
+  .admin-page .nav-brand h1 { font-size: 19px !important; }
+  .admin-page .nav-actions {
+    width: auto !important;
+    justify-content: flex-end !important;
+    flex-wrap: wrap !important;
+  }
+  .admin-page > .container {
+    width: 1056px !important;
+    margin: 24px 32px 40px !important;
+  }
+  .admin-page .dashboard-grid,
+  .admin-page .stock-grid {
+    grid-template-columns: minmax(320px, .78fr) minmax(0, 1.65fr) !important;
+  }
+  .admin-page .hs-admin-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 700px) {
+  .admin-page > .navbar {
+    padding: 14px 24px !important;
+    flex-wrap: nowrap !important;
+  }
+  .admin-page .nav-brand { width: auto !important; }
+  .admin-page .nav-brand h1 { font-size: 19px !important; }
+  .admin-page .nav-actions {
+    width: auto !important;
+    flex-wrap: wrap !important;
+  }
+  .admin-page > .container { width: 1056px !important; }
+  .admin-page .hs-admin-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+  .admin-page .hs-admin-metric {
+    min-height: 112px !important;
+    padding: 20px !important;
+  }
+  .admin-page .hs-admin-metric span { font-size: 11px !important; }
+  .admin-page .hs-admin-metric strong { font-size: 30px !important; }
+  .admin-page .card-body { padding: 24px !important; }
+  .admin-page .quick-access-panel { padding: 22px 24px !important; }
+  .admin-page .list-toolbar { flex-wrap: nowrap !important; }
+  .admin-page .list-toolbar .search-input { min-width: 190px !important; }
+}
