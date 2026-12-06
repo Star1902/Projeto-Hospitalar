@@ -12,44 +12,35 @@
     "admin.html": ["admin", "administrador"],
     "admin2.html": ["admin", "administrador"]
   };
-  const nativeFetch = window.fetch.bind(window);
-  window.fetch = function (resource, options) {
-    options = options || {};
-    const headers = new Headers(options.headers || {});
-    const token = localStorage.getItem("hospital_token");
-    if (token && !headers.has("Authorization")) headers.set("Authorization", "Bearer " + token);
-    options.headers = headers;
-    options.credentials = options.credentials || "same-origin";
-    return nativeFetch(resource, options);
-  };
+
+  // Este projeto usa login local no backend (não emite token nem possui /me).
+  // Mantém os dados devolvidos por /login e valida o perfil da página.
   window.hospitalVerificarSessao = async function () {
-    const token = localStorage.getItem("hospital_token");
-    if (!token) return null;
     try {
-      const response = await nativeFetch("/me", { headers: { Authorization: "Bearer " + token }, cache: "no-store" });
-      if (!response.ok) throw new Error("Sessão inválida");
-      const user = await response.json();
+      const raw = localStorage.getItem("hospital_user");
+      if (!raw) return null;
+      const user = JSON.parse(raw);
+      const tipo = String(user.tipo || "").trim().toLowerCase();
       const allowed = roleByPage[path];
-      if (allowed && !allowed.includes(String(user.tipo || "").toLowerCase())) return null;
-      localStorage.setItem("hospital_user", JSON.stringify(user));
+      if (allowed && !allowed.includes(tipo)) return null;
       return user;
     } catch (e) {
+      localStorage.removeItem("hospital_user");
       return null;
     }
   };
-  window.hospitalLogout = async function () {
-    try { await window.fetch("/logout", { method: "POST" }); } catch (_) {}
-    localStorage.removeItem("hospital_token");
+
+  window.hospitalLogout = function () {
     localStorage.removeItem("hospital_user");
+    localStorage.removeItem("hospital_token");
     location.replace("/index.html");
   };
-  if (publicPages.includes(path)) return;
-  if (!localStorage.getItem("hospital_token")) { location.replace("/index.html?motivo=login"); return; }
-  window.hospitalVerificarSessao().then(user => {
-    if (!user) {
-      localStorage.removeItem("hospital_token");
-      localStorage.removeItem("hospital_user");
-      location.replace("/index.html?motivo=login");
-    }
-  });
+
+  if (!publicPages.includes(path)) {
+    document.addEventListener("DOMContentLoaded", async function () {
+      const user = await window.hospitalVerificarSessao();
+      if (!user) { location.replace("/index.html?motivo=login"); return; }
+      document.documentElement.style.visibility = "visible";
+    });
+  }
 })();

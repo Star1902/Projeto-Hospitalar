@@ -2,7 +2,6 @@ const express = require("express");
 const fs = require("fs");
 const path = require("path");
 const cors = require("cors");
-const crypto = require("crypto");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -16,24 +15,6 @@ const SEED_DB_FILE = path.join(__dirname, "db.json");
 app.use(cors());
 app.use(express.json({ limit: "1mb" }));
 app.use(express.static(FRONTEND_DIR));
-
-const sessions = new Map();
-function createToken() { return crypto.randomBytes(32).toString("hex"); }
-function auth(req, res, next) {
-  const header = req.headers.authorization || "";
-  const token = header.replace(/^Bearer\\s+/i, "");
-  const user = sessions.get(token);
-  if (!user) return res.status(401).json({ erro: "Sessão inválida. Entre novamente." });
-  req.usuario = user;
-  req.token = token;
-  next();
-}
-function adminOnly(req, res, next) {
-  if (!["admin", "administrador"].includes(String(req.usuario?.tipo || "").toLowerCase()))
-    return res.status(403).json({ erro: "Acesso permitido somente ao administrador." });
-  next();
-}
-
 
 function emptyDB() {
   return {
@@ -83,31 +64,17 @@ function nextId(items) {
 // LOGIN
 app.post("/login", (req, res) => {
   const db = readDB();
-  const usuario = String(req.body.usuario || "").trim();
-  const senha = String(req.body.senha || "");
-  const user = db.usuarios.find(u => String(u.usuario || "").trim().toLowerCase() === usuario.toLowerCase() && String(u.senha) === senha);
-  if (!user) return res.status(401).json({ erro: "Usuário ou senha inválidos." });
-  const tipo = String(user.tipo || "").trim().toLowerCase();
-  const destinos = { admin: "admin.html", administrador: "admin.html", atendimento: "atendimento.html", triagem: "triagem.html", medico: "medico.html", almoxarifado: "almoxarifado.html" };
-  if (!destinos[tipo]) return res.status(403).json({ erro: "Tipo de usuário não reconhecido." });
-  const token = createToken();
-  const sessao = { usuario: user.usuario, tipo };
-  sessions.set(token, sessao);
-  res.json({ ...sessao, token, redirecionamento: destinos[tipo] });
-});
-app.get("/me", auth, (req, res) => res.json(req.usuario));
-app.post("/logout", (req, res) => {
-  const token = String(req.headers.authorization || "").replace(/^Bearer\\s+/i, "");
-  if (token) sessions.delete(token);
-  res.json({ sucesso: true });
+  const user = db.usuarios.find(u => u.usuario === req.body.usuario && u.senha === req.body.senha);
+  if (!user) return res.status(401).json({ erro: "Login inválido" });
+  res.json(user);
 });
 
 // USUÁRIOS (cadastro e administração)
-app.get("/usuarios", auth, adminOnly, (req, res) => {
+app.get("/usuarios", (req, res) => {
   const db = readDB();
   res.json(db.usuarios.map(({ senha, ...user }) => user));
 });
-app.post("/usuarios", auth, adminOnly, (req, res) => {
+app.post("/usuarios", (req, res) => {
   const usuario = String(req.body.usuario || "").trim();
   const senha = String(req.body.senha || "").trim();
   const tipo = String(req.body.tipo || "").trim();
@@ -122,25 +89,12 @@ app.post("/usuarios", auth, adminOnly, (req, res) => {
   const { senha: ignored, ...publicUser } = novo;
   res.status(201).json(publicUser);
 });
-app.delete("/usuarios/:login", auth, adminOnly, (req, res) => {
+app.delete("/usuarios/:login", (req, res) => {
   const db = readDB();
   const index = db.usuarios.findIndex(u => u.usuario === req.params.login);
   if (index < 0) return res.status(404).json({ erro: "Usuário não encontrado." });
   db.usuarios.splice(index, 1); writeDB(db);
   res.json({ mensagem: "Usuário removido." });
-});
-
-// INDICADORES DO PAINEL ADMIN
-app.get("/admin/indicadores", auth, adminOnly, (req, res) => {
-  const db = readDB();
-  res.json({
-    usuarios: db.usuarios.length,
-    pacientes: db.pacientes.length,
-    triagens: db.triagens.length,
-    consultas: db.consultas.length,
-    itensEstoque: db.estoque.length,
-    estoqueBaixo: db.estoque.filter(item => Number(item.quantidade || 0) <= 5).length
-  });
 });
 
 // ATENDIMENTO

@@ -62,8 +62,8 @@ async function login() {
       throw new Error(data.erro || "Usuário ou senha incorretos.");
     }
 
-    localStorage.setItem("hospital_token", data.token);
-    localStorage.setItem("hospital_user", JSON.stringify({ usuario: data.usuario, tipo: data.tipo }));
+    localStorage.setItem("hospital_user", JSON.stringify(data));
+
     const tipo = String(data.tipo || "").trim().toLowerCase();
 
     // Redirecionamento por perfil
