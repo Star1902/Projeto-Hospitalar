@@ -1,0 +1,15 @@
+CORREÇÕES APLICADAS — Hospital Sentinela
+
+1. Corrigido o backend da pasta principal: o arquivo estava incompleto e não iniciava corretamente.
+2. Implementada autenticação por token compatível com o frontend (login, /me e logout).
+3. O login salva o token e direciona também o perfil Almoxarifado.
+4. Criada a rota /admin/indicadores usada pelo dashboard.
+5. Cadastro/listagem/exclusão de usuários e indicadores administrativos agora exigem sessão de administrador.
+6. Corrigido hospital-auth.js: agora define hospitalVerificarSessao(), usada pelo admin.html, e envia o token nas chamadas da API.
+7. Inserido o script de autenticação no admin.html.
+8. Atualizado package.json com a dependência cors usada pelo backend.
+9. Sincronizadas as correções nos dois diretórios de projeto que estavam duplicados no ZIP.
+
+Verificação feita: node --check no backend/server.js e frontend/js/hospital-auth.js dos dois diretórios passou sem erros de sintaxe.
+
+Login inicial de demonstração do projeto: admin / 123.
