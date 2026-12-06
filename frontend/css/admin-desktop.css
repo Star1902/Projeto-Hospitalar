@@ -1,5 +1,5 @@
 
-    /* =========================================
+    /* ========================================
        HOSPITAL SENTINELA - PAINEL ADMINISTRATIVO
        ESTILO INTEGRADO PARA FUNCIONAR NO RENDER
     ========================================= */
@@ -10,160 +10,160 @@
     }
 
     .admin-page {
-      margin: 0;
+      margem: 0;
       min-height: 100vh;
-      background: #f0f4f8 !important;
-      color: #2d3748;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      fundo: #f0f4f8 !importante;
+      cor: #2d3748;
+      família de fontes: "Segoe UI", Tahoma, Genebra, Verdana, sem serifa;
     }
 
-    .admin-page button,
-    .admin-page input,
+    Botão .admin-page,
+    Entrada .admin-page,
     .admin-page select {
-      font: inherit;
+      fonte: herdar;
     }
 
     .admin-page .navbar {
-      width: 100%;
+      largura: 100%;
       min-height: 76px;
-      padding: 14px 5%;
+      preenchimento: 14px 5%;
       display: flex;
-      justify-content: space-between;
+      justify-content: espaço-entre;
       align-items: center;
-      gap: 20px;
-      background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
+      espaço: 20px;
+      fundo: #ffffff;
+      borda inferior: 1px sólida #e2e8f0;
       box-shadow: 0 2px 12px rgba(16, 45, 70, .05);
     }
 
     .admin-page .navbar-brand {
       display: flex;
       align-items: center;
-      gap: 13px;
-      color: #102d46;
+      espaço: 13px;
+      cor: #102d46;
     }
 
     .admin-page .brand-icon {
-      width: 43px;
-      height: 43px;
+      largura: 43px;
+      altura: 43px;
       display: flex;
       align-items: center;
       justify-content: center;
       border-radius: 12px;
-      background: #176b87;
-      color: #ffffff;
-      font-size: 25px;
-      font-weight: bold;
+      fundo: #176b87;
+      cor: #ffffff;
+      tamanho da fonte: 25px;
+      Peso da fonte: negrito;
     }
 
-    .admin-page .navbar-brand strong {
+    .admin-page .navbar-brand forte {
       display: block;
-      font-size: 17px;
-      font-weight: 700;
+      tamanho da fonte: 17px;
+      Peso da fonte: 700;
     }
 
-    .admin-page .navbar-brand small {
+    .admin-page .navbar-brand pequeno {
       display: block;
-      margin-top: 3px;
-      color: #718096;
-      font-size: 12px;
+      margem superior: 3px;
+      cor: #718096;
+      tamanho da fonte: 12px;
     }
 
     .admin-page .navbar-actions {
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      flex-wrap: wrap;
-      gap: 10px;
+      flex-wrap: envolver;
+      espaço: 10px;
     }
 
     .admin-page .admin-status {
-      padding: 8px 13px;
+      preenchimento: 8px 13px;
       border-radius: 20px;
-      background: #e8f4f8;
-      color: #176b87;
-      font-size: 12px;
-      font-weight: 700;
+      fundo: #e8f4f8;
+      cor: #176b87;
+      tamanho da fonte: 12px;
+      Peso da fonte: 700;
     }
 
     .admin-page .btn-action {
-      padding: 10px 15px;
-      border: 1px solid #d9e2ec;
+      preenchimento: 10px 15px;
+      borda: 1px sólida #d9e2ec;
       border-radius: 7px;
-      background: #ffffff;
-      color: #334e68;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: .2s ease;
+      fundo: #ffffff;
+      cor: #334e68;
+      tamanho da fonte: 13px;
+      Peso da fonte: 600;
+      cursor: ponteiro;
+      transição: .2s ease;
     }
 
     .admin-page .btn-action:hover {
-      border-color: #3182ce;
-      background: #ebf8ff;
-      color: #176b87;
+      cor da borda: #3182ce;
+      fundo: #ebf8ff;
+      cor: #176b87;
     }
 
     .admin-page .container {
-      width: min(1450px, 92%);
-      max-width: none;
-      margin: 0 auto;
-      padding: 35px 0 55px;
+      largura: min(1450px, 92%);
+      largura máxima: nenhuma;
+      margem: 0 auto;
+      preenchimento: 35px 0 55px;
       display: flex;
       flex-direction: column;
-      gap: 26px;
+      espaço: 26px;
     }
 
     .admin-page .page-heading {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: espaço-entre;
     }
 
     .admin-page .page-eyebrow {
-      color: #3182ce;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.6px;
+      cor: #3182ce;
+      tamanho da fonte: 11px;
+      Peso da fonte: 800;
+      espaçamento entre letras: 1,6px;
     }
 
     .admin-page .page-heading h1 {
-      margin: 8px 0;
-      color: #102d46;
-      font-size: clamp(25px, 3vw, 32px);
-      font-weight: 750;
+      margem: 8px 0;
+      cor: #102d46;
+      tamanho da fonte: clamp(25px, 3vw, 32px);
+      Peso da fonte: 750;
     }
 
     .admin-page .page-heading p {
-      margin: 0;
-      color: #718096;
-      font-size: 14px;
-      line-height: 1.6;
+      margem: 0;
+      cor: #718096;
+      tamanho da fonte: 14px;
+      altura da linha: 1,6;
     }
 
     /* INDICADORES */
 
     .admin-page .hs-admin-metrics {
-      display: grid;
+      exibição: grade;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 17px;
-      width: 100%;
+      espaço: 17px;
+      largura: 100%;
     }
 
     .admin-page .hs-admin-metric {
       min-width: 0;
       min-height: 125px;
-      padding: 22px;
+      preenchimento: 22px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       justify-content: center;
-      gap: 7px;
-      background: #ffffff;
-      border: 1px solid #e4ebf2;
+      espaço: 7px;
+      fundo: #ffffff;
+      borda: 1px sólida #e4ebf2;
       border-radius: 12px;
       box-shadow: 0 3px 12px rgba(16, 45, 70, .045);
-      transition: transform .2s ease, box-shadow .2s ease;
+      transição: transformar 0,2s de suavização, sombra de caixa 0,2s de suavização;
     }
 
     .admin-page .hs-admin-metric:hover {
@@ -172,154 +172,154 @@
     }
 
     .admin-page .hs-admin-metric span {
-      color: #64748b;
-      font-size: 13px;
-      font-weight: 600;
+      cor: #64748b;
+      tamanho da fonte: 13px;
+      Peso da fonte: 600;
     }
 
-    .admin-page .hs-admin-metric strong {
-      color: #176b87;
-      font-size: 31px;
-      line-height: 1.1;
-      font-weight: 750;
+    .admin-page .hs-admin-metric forte {
+      cor: #176b87;
+      tamanho da fonte: 31px;
+      altura da linha: 1,1;
+      Peso da fonte: 750;
     }
 
-    .admin-page .hs-admin-metric small {
-      color: #94a3b8;
-      font-size: 11px;
+    .admin-page .hs-admin-metric pequeno {
+      cor: #94a3b8;
+      tamanho da fonte: 11px;
     }
 
     /* ACESSO RÁPIDO */
 
     .admin-page .quick-access-panel {
-      padding: 23px;
-      background: #ffffff;
-      border: 1px solid #e4ebf2;
+      preenchimento: 23px;
+      fundo: #ffffff;
+      borda: 1px sólida #e4ebf2;
       border-radius: 12px;
       box-shadow: 0 3px 12px rgba(16, 45, 70, .045);
     }
 
     .admin-page .section-heading h2,
     .admin-page .card-header h2 {
-      margin: 0;
-      color: #102d46;
-      font-size: 18px;
-      font-weight: 700;
+      margem: 0;
+      cor: #102d46;
+      tamanho da fonte: 18px;
+      Peso da fonte: 700;
     }
 
     .admin-page .section-heading p,
     .admin-page .card-header p {
-      margin: 6px 0 0;
-      color: #8492a6;
-      font-size: 13px;
+      margem: 6px 0 0;
+      cor: #8492a6;
+      tamanho da fonte: 13px;
     }
 
     .admin-page .quick-access-grid {
-      display: grid;
+      exibição: grade;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 21px;
+      espaço: 12px;
+      margem superior: 21px;
     }
 
     .admin-page .sector-chip {
       min-height: 88px;
-      padding: 15px 8px;
+      preenchimento: 15px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      border: 1px solid #e2e8f0;
+      espaço: 9px;
+      borda: 1px sólida #e2e8f0;
       border-radius: 9px;
-      background: #f8fafc;
-      color: #334e68;
-      text-align: center;
+      fundo: #f8fafc;
+      cor: #334e68;
+      alinhamento de texto: centralizado;
       text-decoration: none;
-      font-size: 12px;
-      font-weight: 650;
-      transition: .2s ease;
+      tamanho da fonte: 12px;
+      Peso da fonte: 650;
+      transição: .2s ease;
     }
 
     .admin-page .sector-chip span {
-      font-size: 23px;
+      tamanho da fonte: 23px;
     }
 
     .admin-page .sector-chip:hover {
       transform: translateY(-2px);
-      border-color: #90c8dc;
-      background: #eaf6fa;
-      color: #176b87;
+      cor da borda: #90c8dc;
+      fundo: #eaf6fa;
+      cor: #176b87;
     }
 
     /* ÁREA DE CADASTRO E LISTAGEM */
 
     .admin-page .dashboard-grid {
-      display: grid;
+      exibição: grade;
       grid-template-columns: minmax(290px, .85fr) minmax(0, 1.5fr);
       align-items: start;
-      gap: 20px;
-      width: 100%;
+      espaço: 20px;
+      largura: 100%;
     }
 
     .admin-page .card {
       min-width: 0;
-      padding: 25px;
-      background: #ffffff;
-      border: 1px solid #e4ebf2;
+      preenchimento: 25px;
+      fundo: #ffffff;
+      borda: 1px sólida #e4ebf2;
       border-radius: 12px;
       box-shadow: 0 3px 12px rgba(16, 45, 70, .045);
     }
 
     .admin-page .card-header {
-      margin-bottom: 23px;
+      margem inferior: 23px;
       padding-bottom: 17px;
-      border-bottom: 1px solid #edf1f5;
+      borda inferior: 1px sólida #edf1f5;
     }
 
     /* FORMULÁRIOS */
 
     .admin-page .form-group {
-      margin-bottom: 17px;
+      margem inferior: 17px;
     }
 
     .admin-page .form-group label {
       display: block;
-      margin-bottom: 7px;
-      color: #4a5568;
-      font-size: 13px;
-      font-weight: 650;
+      margem inferior: 7px;
+      cor: #4a5568;
+      tamanho da fonte: 13px;
+      Peso da fonte: 650;
     }
 
     .admin-page .form-control,
     .admin-page .search-input {
-      width: 100%;
+      largura: 100%;
       min-height: 44px;
-      padding: 11px 13px;
-      border: 1px solid #cbd5e1;
+      preenchimento: 11px 13px;
+      borda: 1px sólida #cbd5e1;
       border-radius: 7px;
-      outline: none;
-      background: #f8fafc;
-      color: #2d3748;
-      font-size: 14px;
-      transition: .2s ease;
+      contorno: nenhum;
+      fundo: #f8fafc;
+      cor: #2d3748;
+      tamanho da fonte: 14px;
+      transição: .2s ease;
     }
 
     .admin-page .form-control:focus,
     .admin-page .search-input:focus {
-      border-color: #3182ce;
-      background: #ffffff;
+      cor da borda: #3182ce;
+      fundo: #ffffff;
       box-shadow: 0 0 0 3px rgba(49, 130, 206, .13);
     }
 
     .admin-page .form-control::placeholder,
     .admin-page .search-input::placeholder {
-      color: #a0aec0;
+      cor: #a0aec0;
     }
 
     .admin-page .input-password-wrapper {
       display: flex;
       align-items: stretch;
-      gap: 7px;
+      espaço: 7px;
     }
 
     .admin-page .input-password-wrapper .form-control {
@@ -328,49 +328,49 @@
     }
 
     .admin-page .btn-toggle-pass {
-      padding: 0 13px;
-      border: 1px solid #cbd5e1;
+      preenchimento: 0 13px;
+      borda: 1px sólida #cbd5e1;
       border-radius: 7px;
-      background: #ffffff;
-      color: #176b87;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+      fundo: #ffffff;
+      cor: #176b87;
+      tamanho da fonte: 12px;
+      Peso da fonte: 700;
+      cursor: ponteiro;
     }
 
     .admin-page .sector-preview-box {
-      margin: 5px 0 18px;
-      padding: 13px;
-      border-left: 4px solid #3182ce;
-      border-radius: 0 7px 7px 0;
-      background: #edf7fb;
-      color: #426477;
-      font-size: 12px;
-      line-height: 1.5;
+      margem: 5px 0 18px;
+      preenchimento: 13px;
+      borda esquerda: 4px sólida #3182ce;
+      raio da borda: 0 7px 7px 0;
+      fundo: #edf7fb;
+      cor: #426477;
+      tamanho da fonte: 12px;
+      altura da linha: 1,5;
     }
 
     .admin-page .btn-submit {
-      width: 100%;
+      largura: 100%;
       min-height: 46px;
-      padding: 13px 18px;
-      border: 0;
+      preenchimento: 13px 18px;
+      borda: 0;
       border-radius: 7px;
-      background: #3182ce;
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background .2s ease, transform .2s ease;
+      fundo: #3182ce;
+      cor: #ffffff;
+      tamanho da fonte: 14px;
+      Peso da fonte: 700;
+      cursor: ponteiro;
+      transição: fundo .2s suavização, transformação .2s suavização;
     }
 
     .admin-page .btn-submit:hover {
-      background: #2b6cb0;
+      fundo: #2b6cb0;
       transform: translateY(-1px);
     }
 
     .admin-page .btn-submit:disabled {
-      opacity: .6;
-      cursor: not-allowed;
+      opacidade: 0,6;
+      cursor: não permitido;
       transform: none;
     }
 
@@ -379,102 +379,102 @@
     .admin-page .list-toolbar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
+      justify-content: espaço-entre;
+      flex-wrap: envolver;
+      espaço: 12px;
+      margem inferior: 18px;
     }
 
     .admin-page .search-input {
-      max-width: 340px;
+      largura máxima: 340px;
     }
 
     .admin-page .count-badge {
-      padding: 8px 12px;
+      preenchimento: 8px 12px;
       border-radius: 20px;
-      background: #e8f4f8;
-      color: #176b87;
-      font-size: 12px;
-      font-weight: 700;
+      fundo: #e8f4f8;
+      cor: #176b87;
+      tamanho da fonte: 12px;
+      Peso da fonte: 700;
       white-space: nowrap;
     }
 
     .admin-page .table-responsive {
-      width: 100%;
+      largura: 100%;
       overflow-x: auto;
-      border: 1px solid #edf1f5;
+      borda: 1px sólida #edf1f5;
       border-radius: 8px;
     }
 
     .admin-page .users-table {
-      width: 100%;
+      largura: 100%;
       min-width: 470px;
       border-collapse: collapse;
-      background: #ffffff;
+      fundo: #ffffff;
     }
 
     .admin-page .users-table th {
-      padding: 14px 13px;
-      background: #f4f7fa;
-      color: #526579;
-      text-align: left;
-      font-size: 11px;
-      font-weight: 750;
+      preenchimento: 14px 13px;
+      fundo: #f4f7fa;
+      cor: #526579;
+      alinhamento de texto: esquerda;
+      tamanho da fonte: 11px;
+      Peso da fonte: 750;
       text-transform: uppercase;
-      letter-spacing: .5px;
+      espaçamento entre letras: 0,5px;
       white-space: nowrap;
     }
 
     .admin-page .users-table td {
-      padding: 14px 13px;
-      border-top: 1px solid #edf1f5;
-      color: #425466;
-      font-size: 13px;
-      vertical-align: middle;
+      preenchimento: 14px 13px;
+      borda superior: 1px sólida #edf1f5;
+      cor: #425466;
+      tamanho da fonte: 13px;
+      alinhamento vertical: meio;
     }
 
     .admin-page .users-table tbody tr:hover {
-      background: #f8fbfd;
+      fundo: #f8fbfd;
     }
 
     .admin-page .user-profile {
       display: flex;
       align-items: center;
-      gap: 11px;
+      espaço: 11px;
     }
 
     .admin-page .user-avatar {
-      width: 36px;
-      height: 36px;
+      largura: 36px;
+      altura: 36px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       border-radius: 50%;
-      background: #dceef5;
-      color: #176b87;
-      font-weight: 750;
+      fundo: #dceef5;
+      cor: #176b87;
+      Peso da fonte: 750;
     }
 
     .admin-page .user-name {
-      color: #243b53;
-      font-weight: 700;
+      cor: #243b53;
+      Peso da fonte: 700;
     }
 
     .admin-page .user-handle {
-      margin-top: 3px;
-      color: #94a3b8;
-      font-size: 11px;
+      margem superior: 3px;
+      cor: #94a3b8;
+      tamanho da fonte: 11px;
     }
 
     .admin-page .badge-sector {
       display: inline-block;
-      padding: 6px 10px;
+      preenchimento: 6px 10px;
       border-radius: 20px;
-      background: #e8f4f8;
-      color: #176b87;
-      font-size: 11px;
-      font-weight: 700;
+      fundo: #e8f4f8;
+      cor: #176b87;
+      tamanho da fonte: 11px;
+      Peso da fonte: 700;
     }
 
     .admin-page .actions-cell {
@@ -482,120 +482,120 @@
     }
 
     .admin-page .btn-delete {
-      border-color: #fed7d7;
-      background: #fff5f5;
-      color: #c53030;
+      cor da borda: #fed7d7;
+      fundo: #fff5f5;
+      cor: #c53030;
     }
 
     .admin-page .btn-delete:hover {
-      border-color: #fc8181;
-      background: #fed7d7;
-      color: #9b2c2c;
+      cor da borda: #fc8181;
+      fundo: #fed7d7;
+      cor: #9b2c2c;
     }
 
     .admin-page .btn-replenish {
-      margin-right: 5px;
-      border-color: #c6f6d5;
-      background: #f0fff4;
-      color: #25855a;
+      margem-direita: 5px;
+      cor da borda: #c6f6d5;
+      fundo: #f0fff4;
+      cor: #25855a;
     }
 
     .admin-page .btn-replenish:hover {
-      background: #c6f6d5;
-      color: #22543d;
+      fundo: #c6f6d5;
+      cor: #22543d;
     }
 
     .admin-page .empty-state {
-      padding: 35px 15px;
-      text-align: center;
+      preenchimento: 35px 15px;
+      alinhamento de texto: centralizado;
     }
 
     .admin-page .empty-state span {
-      font-size: 32px;
+      tamanho da fonte: 32px;
     }
 
     .admin-page .empty-state h3 {
-      margin: 10px 0 5px;
-      color: #334e68;
-      font-size: 15px;
+      margem: 10px 0 5px;
+      cor: #334e68;
+      tamanho da fonte: 15px;
     }
 
     .admin-page .empty-state p {
-      margin: 0;
-      color: #94a3b8;
-      font-size: 12px;
+      margem: 0;
+      cor: #94a3b8;
+      tamanho da fonte: 12px;
     }
 
     /* ALMOXARIFADO */
 
     .admin-page .stock-section {
-      scroll-margin-top: 25px;
+      margem superior de rolagem: 25px;
     }
 
     .admin-page .stock-grid {
-      display: grid;
+      exibição: grade;
       grid-template-columns: minmax(260px, .8fr) minmax(0, 1.5fr);
-      gap: 25px;
+      espaço: 25px;
       align-items: start;
     }
 
     .admin-page .stock-form-area {
-      padding: 19px;
-      border: 1px solid #e5edf3;
+      preenchimento: 19px;
+      borda: 1px sólida #e5edf3;
       border-radius: 9px;
-      background: #f8fafc;
+      fundo: #f8fafc;
     }
 
     .admin-page .stock-form-area h3,
     .admin-page .stock-list-heading h3 {
-      margin: 0 0 18px;
-      color: #243b53;
-      font-size: 15px;
-      font-weight: 700;
+      margem: 0 0 18px;
+      cor: #243b53;
+      tamanho da fonte: 15px;
+      Peso da fonte: 700;
     }
 
     .admin-page .stock-list-heading {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
+      justify-content: espaço-entre;
+      flex-wrap: envolver;
+      espaço: 12px;
+      margem inferior: 16px;
     }
 
     .admin-page .stock-list-heading h3 {
-      margin: 0;
+      margem: 0;
     }
 
     /* NOTIFICAÇÕES */
 
     .admin-page .toast {
-      position: fixed;
-      right: 25px;
-      bottom: 25px;
+      posição: fixa;
+      direita: 25px;
+      inferior: 25px;
       z-index: 9999;
-      max-width: min(400px, calc(100% - 40px));
-      padding: 15px 20px;
-      border: 1px solid #d6e8f0;
+      largura-máxima: min(400px, calc(100% - 40px));
+      preenchimento: 15px 20px;
+      borda: 1px sólida #d6e8f0;
       border-radius: 9px;
-      background: #102d46;
-      color: #ffffff;
-      font-size: 13px;
-      line-height: 1.5;
+      fundo: #102d46;
+      cor: #ffffff;
+      tamanho da fonte: 13px;
+      altura da linha: 1,5;
       box-shadow: 0 8px 25px rgba(16, 45, 70, .2);
-      opacity: 0;
-      visibility: hidden;
+      opacidade: 0;
+      visibilidade: oculta;
       transform: translateY(12px);
-      transition: .25s ease;
+      transição: 0,25s facilidade;
     }
 
     .admin-page .toast.show {
-      opacity: 1;
-      visibility: visible;
+      opacidade: 1;
+      visibilidade: visível;
       transform: translateY(0);
     }
 
-    /* RESPONSIVIDADE */
+    /* RESPONSABILIDADE */
 
     @media (max-width: 1050px) {
       .admin-page .quick-access-grid {
@@ -615,42 +615,42 @@
       .admin-page .navbar {
         align-items: flex-start;
         flex-direction: column;
-        padding: 15px 4%;
+        preenchimento: 15px 4%;
       }
 
       .admin-page .navbar-actions {
-        width: 100%;
+        largura: 100%;
         justify-content: flex-start;
       }
 
       .admin-page .container {
-        width: 92%;
+        largura: 92%;
         padding-top: 25px;
-        gap: 19px;
+        espaço: 19px;
       }
 
       .admin-page .hs-admin-metrics {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        espaço: 10px;
       }
 
       .admin-page .hs-admin-metric {
         min-height: 110px;
-        padding: 15px;
+        preenchimento: 15px;
       }
 
-      .admin-page .hs-admin-metric strong {
-        font-size: 26px;
+      .admin-page .hs-admin-metric forte {
+        tamanho da fonte: 26px;
       }
 
       .admin-page .quick-access-panel,
       .admin-page .card {
-        padding: 17px;
+        preenchimento: 17px;
       }
 
       .admin-page .quick-access-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 9px;
+        espaço: 9px;
       }
 
       .admin-page .list-toolbar {
@@ -659,16 +659,16 @@
       }
 
       .admin-page .search-input {
-        max-width: none;
+        largura máxima: nenhuma;
       }
 
       .admin-page .stock-form-area {
-        padding: 14px;
+        preenchimento: 14px;
       }
 
       .admin-page .toast {
-        right: 12px;
-        bottom: 12px;
+        direita: 12px;
+        inferior: 12px;
       }
     }
 
@@ -678,9 +678,8 @@
       }
 
       .admin-page .navbar-actions .btn-action {
-        padding: 9px 10px;
-        font-size: 11px;
+        preenchimento: 9px 10px;
+        tamanho da fonte: 11px;
       }
     }
-
 
