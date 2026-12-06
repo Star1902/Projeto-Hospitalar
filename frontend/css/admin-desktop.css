@@ -1,123 +1,96 @@
-  width: auto !important;
-  min-width: 0 !important;
-  justify-content: flex-end !important;
+/* Layout específico do painel administrativo — desktop primeiro */
+.admin-page {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100vh !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: #f3f7fa !important;
+  color: #263746 !important;
+  overflow-x: hidden;
+}
+
+.admin-page > .navbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 100 !important;
+  width: 100% !important;
+  min-height: 76px;
+  padding: 14px clamp(24px, 3vw, 52px) !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
   align-items: center !important;
-  flex-wrap: wrap !important;
-  gap: 9px !important;
+  gap: 24px !important;
+  background: linear-gradient(115deg, #102d46, #176b87) !important;
 }
-.admin-page .btn-nav {
-  display: inline-flex !important;
-  flex: 0 0 auto !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  white-space: nowrap !important;
-  min-height: 40px !important;
-  padding: 10px 14px !important;
-  font-size: 13px !important;
-}
+
+.admin-page .nav-brand { min-width: 0; }
+.admin-page .nav-brand h1 { color: #fff !important; font-size: 19px !important; line-height: 1.25; }
+.admin-page .nav-brand span { color: #d5e5ed !important; }
+.admin-page .nav-actions { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; justify-content: flex-end; gap: 10px !important; }
+.admin-page .btn-nav { white-space: nowrap; }
+
 .admin-page > .container {
   width: min(100% - 64px, 1600px) !important;
-  min-width: 1056px !important;
+  max-width: 1600px !important;
   margin: 28px auto 48px !important;
+  padding: 0 !important;
+  flex: 1 0 auto;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
+
 .admin-page .hs-admin-metrics {
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  margin: 0 0 24px !important;
 }
-.admin-page .dashboard-grid,
+.admin-page .hs-admin-metric { min-width: 0; min-height: 112px; justify-content: center; padding: 20px !important; }
+.admin-page .hs-admin-metric span { line-height: 1.4; }
+.admin-page .hs-admin-metric strong { font-size: clamp(26px, 2vw, 34px) !important; }
+
+.admin-page .quick-access-panel { padding: 20px 24px !important; margin-bottom: 24px !important; }
+.admin-page .sector-chips { gap: 10px !important; }
+.admin-page .sector-chip { min-height: 40px; }
+
+.admin-page .dashboard-grid {
+  display: grid !important;
+  grid-template-columns: minmax(320px, 0.78fr) minmax(0, 1.65fr) !important;
+  align-items: start !important;
+  gap: 24px !important;
+}
+.admin-page .card { min-width: 0; margin: 0 !important; }
+.admin-page .card-header { padding: 20px 24px !important; }
+.admin-page .card-header h2 { font-size: 17px !important; }
+.admin-page .card-body { padding: 24px !important; }
 .admin-page .stock-grid {
+  display: grid !important;
   grid-template-columns: minmax(320px, .78fr) minmax(0, 1.65fr) !important;
-  gap: 22px !important;
+  gap: 24px !important;
+  align-items: start !important;
 }
-.admin-page .sector-chips {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-}
-.admin-page .sector-chip {
-  display: inline-flex !important;
-  flex: 0 0 auto !important;
-  white-space: nowrap !important;
-}
-.admin-page .list-toolbar {
-  display: flex !important;
-  flex-wrap: nowrap !important;
-  align-items: center !important;
-}
-.admin-page .list-toolbar .search-input {
-  min-width: 190px !important;
-  width: auto !important;
-}
-.admin-page .table-responsive {
-  width: 100% !important;
-  overflow-x: auto !important;
-}
-.admin-page .users-table {
-  min-width: 680px !important;
-}
-.admin-page .users-table th,
-.admin-page .users-table td {
-  white-space: nowrap !important;
-}
-.admin-page .users-table td:first-child {
-  white-space: normal !important;
+.admin-page .table-responsive { width: 100%; overflow-x: auto; }
+.admin-page .users-table { min-width: 680px; }
+.admin-page .users-table th, .admin-page .users-table td { white-space: nowrap; }
+.admin-page .users-table td:first-child { white-space: normal; min-width: 180px; }
+.admin-page .list-toolbar { flex-wrap: nowrap; }
+.admin-page .list-toolbar .search-input { min-width: 160px; }
+
+@media (max-width: 1350px) {
+  .admin-page .hs-admin-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .admin-page .dashboard-grid, .admin-page .stock-grid { grid-template-columns: minmax(290px, .8fr) minmax(0, 1.4fr) !important; }
 }
 
-/* Desativa os empilhamentos criados para celular: preserva layout desktop. */
 @media (max-width: 1000px) {
-  .admin-page > .navbar {
-    flex-wrap: nowrap !important;
-    padding: 14px 24px !important;
-  }
-  .admin-page .nav-brand { width: auto !important; }
-  .admin-page .nav-brand h1 { font-size: 19px !important; }
-  .admin-page .nav-actions {
-    width: auto !important;
-    justify-content: flex-end !important;
-    flex-wrap: wrap !important;
-  }
-  .admin-page > .container {
-    width: 1056px !important;
-    margin: 24px 32px 40px !important;
-  }
-  .admin-page .dashboard-grid,
-  .admin-page .stock-grid {
-    grid-template-columns: minmax(320px, .78fr) minmax(0, 1.65fr) !important;
-  }
-  .admin-page .hs-admin-metrics {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-}
-@media (max-width: 700px) {
-  .admin-page > .navbar {
-    padding: 14px 24px !important;
-    flex-wrap: nowrap !important;
-  }
-  .admin-page .nav-brand { width: auto !important; }
-  .admin-page .nav-brand h1 { font-size: 19px !important; }
-  .admin-page .nav-actions {
-    width: auto !important;
-    flex-wrap: wrap !important;
-  }
-  .admin-page > .container { width: 1056px !important; }
-  .admin-page .hs-admin-metrics {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 16px !important;
-  }
-  .admin-page .hs-admin-metric {
-    min-height: 112px !important;
-    padding: 20px !important;
-  }
-  .admin-page .hs-admin-metric span { font-size: 11px !important; }
-  .admin-page .hs-admin-metric strong { font-size: 30px !important; }
-  .admin-page .card-body { padding: 24px !important; }
-  .admin-page .quick-access-panel { padding: 22px 24px !important; }
-  .admin-page .list-toolbar { flex-wrap: nowrap !important; }
-  .admin-page .list-toolbar .search-input { min-width: 190px !important; }
+  .admin-page > .container { width: min(100% - 40px, 900px) !important; }
+  .admin-page .dashboard-grid, .admin-page .stock-grid { grid-template-columns: 1fr !important; }
+  .admin-page .nav-brand h1 { font-size: 17px !important; }
 }
 
-/* Ajuste exclusivo do botão Sair */
-.admin-page .btn-nav-danger {
-  padding: 7px 10px !important;
-  min-height: 32px !important;
-  font-size: 12px !important;
-}
+@media (max-width: 700px) {
