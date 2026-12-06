@@ -62,9 +62,9 @@ async function login() {
       throw new Error(data.erro || "Usuário ou senha incorretos.");
     }
 
-    localStorage.setItem("hospital_user", JSON.stringify(data));
-
     const tipo = String(data.tipo || "").trim().toLowerCase();
+    if (data.token) localStorage.setItem("hospital_token", data.token);
+    localStorage.setItem("hospital_user", JSON.stringify({ usuario: data.usuario, tipo: data.tipo, nome: data.nome || data.usuario }));
 
     // Redirecionamento por perfil
     if (tipo === "admin" || tipo === "administrador") {
@@ -78,6 +78,12 @@ async function login() {
     }
     else if (tipo === "atendimento") {
       window.location.href = "/atendimento.html";
+    }
+    else if (tipo === "almoxarifado") {
+      window.location.href = "/almoxarifado.html";
+    }
+    else if (tipo === "medicacoes") {
+      window.location.href = "/medicacoes.html";
     }
     else {
       throw new Error("Tipo de usuário não reconhecido.");

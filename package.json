@@ -5,7 +5,7 @@
   "scripts": {
     "start": "node backend/server.js",
     "check": "node --check backend/server.js",
-    "check:frontend": "node --check frontend/js/hospital-navigation.js"
+    "check:frontend": "node --check frontend/js/hospital-auth.js && node --check frontend/js/hospital-navigation.js"
   },
   "dependencies": {
     "express": "^5.2.1",

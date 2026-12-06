@@ -1152,10 +1152,7 @@
         };
 
         const isAdmin = login.toLowerCase() === "admin";
-        const passVisivel = !!senhasVisiveis[login];
-        const senhaExibida = passVisivel
-          ? escaparHTML(u.senha || "")
-          : "••••••";
+        const senhaExibida = "Protegida";
 
         const inicial = escaparHTML(
           (u.nome || login || "U").charAt(0).toUpperCase()
@@ -1185,18 +1182,9 @@
 
             <td>
               <div class="pass-reveal">
-                <span class="${passVisivel ? "" : "pass-masked"}">
+                <span class="pass-masked" title="A senha não é exibida por segurança">
                   ${senhaExibida}
                 </span>
-
-                <button
-                  type="button"
-                  style="background:none; border:none; cursor:pointer; font-size:12px;"
-                  onclick="toggleSenhaTabela('${loginSeguro}')"
-                  title="Mostrar/Ocultar Senha"
-                >
-                  ${passVisivel ? "🔒" : "👁️"}
-                </button>
               </div>
             </td>
 

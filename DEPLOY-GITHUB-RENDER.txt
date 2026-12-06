@@ -1,0 +1,26 @@
+HOSPITAL SENTINELA - VERSÃO CORRIGIDA
+
+ESTRUTURA DO REPOSITÓRIO
+O arquivo package.json, a pasta backend/ e a pasta frontend/ devem ficar diretamente na raiz do repositório GitHub.
+Não coloque o projeto dentro de outra pasta Projeto-Hospitalar-main.
+
+CONFIGURAÇÃO DO RENDER
+Root Directory: deixe em branco.
+Build Command: npm install
+Start Command: npm start
+Health Check Path: /health
+Node: 20 ou superior.
+Variáveis de ambiente:
+  NODE_ENV=production
+  DATA_DIR=/var/data
+É necessário manter o disco persistente montado em /var/data para preservar os dados.
+
+ACESSO INICIAL
+Se o banco ainda não tiver um administrador, o sistema cria:
+  Usuário: admin
+  Senha: 123
+Se já existir um usuário admin no banco persistente, a senha existente é mantida.
+
+ATENÇÃO
+Depois de publicar, faça login novamente. Sessões antigas são encerradas quando o servidor reinicia.
+As senhas dos usuários não são exibidas no painel administrativo por segurança.
